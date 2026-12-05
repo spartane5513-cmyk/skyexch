@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { buildLoginWhatsAppMessage, openWhatsApp } from "@/utils/whatsapp";
 
 interface LoginModalProps {
@@ -60,10 +61,11 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
             }}
           />
           <div className="relative z-10 flex flex-col items-center">
-            <img
+            <Image
               src="https://www.skyexch.biz/source/labels/skyexchange/desktop/images/logo.png"
               alt="SKYEXCH"
-              referrerPolicy="no-referrer"
+              width={96}
+              height={96}
               className="w-[96px] h-[96px] object-contain mb-3"
             />
             <div className="text-[#ffb80c] text-[18px] font-bold tracking-wider">

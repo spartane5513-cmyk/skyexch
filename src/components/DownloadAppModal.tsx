@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 
 interface DownloadAppModalProps {
   isOpen: boolean;
@@ -37,10 +38,11 @@ export default function DownloadAppModal({
 
         {/* QR Code Body */}
         <div className="p-[24px] flex flex-col items-center justify-center">
-          <img
+          <Image
             src="https://www.skyexch.biz/assets/5.2.2-qrcode.By41tBRK.png"
             alt="QR Code"
-            referrerPolicy="no-referrer"
+            width={210}
+            height={210}
             className="w-[210px] h-[210px] object-contain block"
           />
           <span className="mt-[10px] text-[12px] text-[#666666]">

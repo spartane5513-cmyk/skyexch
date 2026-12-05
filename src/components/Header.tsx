@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import Image from "next/image";
 import { MATCHES, SPORT_META } from "@/data/sportsData";
 import { buildLoginWhatsAppMessage, openWhatsApp } from "@/utils/whatsapp";
 
@@ -57,10 +58,12 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
           className="flex items-center mr-[10px] sm:mr-[15px] shrink-0"
           title="SkyExchange"
         >
-          <img
+          <Image
             src="https://www.skyexch.biz/source/labels/skyexchange/desktop/images/logo.png"
             alt="SKYEXCH"
-            referrerPolicy="no-referrer"
+            width={56}
+            height={54}
+            priority
             className="w-[42px] h-[40px] sm:w-[56px] sm:h-[54px] object-contain"
           />
         </a>
@@ -83,6 +86,7 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
             onFocus={() => setSearchFocused(true)}
             onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
             placeholder="Search Events"
+            aria-label="Search Events"
             className="sky-search-input w-full sm:w-[280px]"
           />
 
@@ -132,6 +136,7 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder="Username"
+          aria-label="Username"
           className="sky-login-input flex-1 min-w-[95px] sm:flex-initial sm:w-[116px]"
         />
         <input
@@ -139,6 +144,7 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
+          aria-label="Password"
           className="sky-login-input flex-1 min-w-[95px] sm:flex-initial sm:w-[116px]"
         />
 
@@ -148,14 +154,16 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
             value={validation}
             onChange={(e) => setValidation(e.target.value)}
             placeholder="Validation"
+            aria-label="Validation code"
             maxLength={4}
-            className="sky-login-input w-full sm:w-[108px] pr-[46px]"
+            className="sky-login-input w-full sm:w-[108px] pr-[50px]"
           />
           <button
             type="button"
             onClick={refreshCaptcha}
             title="Click to refresh verify code"
-            className="absolute right-[3px] top-1/2 -translate-y-1/2 bg-[#eeeeee] border border-[#cccccc] px-[4px] h-[19px] text-[12px] font-bold italic tracking-wider text-[#1e1e1e] rounded-[2px] flex items-center justify-center cursor-pointer select-none"
+            aria-label="Refresh verification code"
+            className="absolute right-[2px] top-1/2 -translate-y-1/2 bg-[#eeeeee] border border-[#cccccc] px-[6px] h-[21px] text-[12px] font-bold italic tracking-wider text-[#1e1e1e] rounded-[2px] flex items-center justify-center cursor-pointer select-none"
           >
             {captchaCode}
           </button>

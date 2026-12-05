@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import PolicyModal from "./PolicyModal";
 import DownloadAppModal from "./DownloadAppModal";
 import { WHATSAPP_DISPLAY, getWhatsAppUrl } from "@/utils/whatsapp";
@@ -121,10 +122,11 @@ export default function Footer() {
                 rel="noreferrer"
                 className="shrink-0"
               >
-                <img
+                <Image
                   src="https://fccbdc84-f5e3-4dd3-993c-6b30ae4349bc.snippet.anjcdn.org/sealassets/14f34c8ef88da07392cda45141246dee-www.skyexch.biz-a35c20a5f1d9111f77bcc5c67ba2d99980e30ad9922fe86c76242ef4e0df52321bacd8d59e07e849d76640aae6b17d19-c2VhbC5wbmc%3D?status=valid"
                   alt="Anjouan Gaming License"
-                  referrerPolicy="no-referrer"
+                  width={50}
+                  height={50}
                   className="w-[50px] h-[50px] object-contain"
                 />
               </a>
@@ -156,12 +158,12 @@ export default function Footer() {
           </div>
 
           {/* Browser Support (.browser-wrap) */}
-          <div className="mb-[10px] text-center text-[11px] leading-[14.96px] text-[#a6a6a6]">
+          <div className="mb-[10px] text-center text-[11px] leading-[14.96px] text-[#595959]">
             <div className="flex items-center justify-center gap-[10px] mb-[6px]">
-              <svg className="w-[20px] h-[20px] text-[#a6a6a6]" viewBox="0 0 24 24" fill="currentColor">
+              <svg className="w-[20px] h-[20px] text-[#737373]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4a6 6 0 0 1 5.65 4H12c-1.66 0-3 1.34-3 3 0 .48.12.93.32 1.33L6.66 9.7A6.01 6.01 0 0 1 12 6zm-6 6c0-1.01.25-1.96.69-2.8l2.82 4.88A3.005 3.005 0 0 0 12 15c.26 0 .51-.04.74-.1l-2.3 3.98A6.01 6.01 0 0 1 6 12zm6 6c-.45 0-.89-.06-1.31-.15l2.57-4.45c.46-.53.74-1.22.74-1.97 0-.15-.02-.29-.04-.43h3.95A6.01 6.01 0 0 1 12 18z" />
               </svg>
-              <svg className="w-[20px] h-[20px] text-[#a6a6a6]" viewBox="0 0 24 24" fill="currentColor">
+              <svg className="w-[20px] h-[20px] text-[#737373]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.95 14.32c-1.36 1.24-3.16 1.85-5.05 1.65-2.66-.27-4.96-2.29-5.48-4.93-.4-2.01.21-3.98 1.48-5.34-.38 1.07-.37 2.26.07 3.31.49 1.18 1.49 2.09 2.71 2.45.28.08.45.37.39.65-.06.27-.31.46-.59.45-1.12-.04-2.19-.54-2.92-1.39-.04.95.24 1.91.85 2.71 1.15 1.52 3.17 2.13 4.97 1.5 1.63-.57 2.79-2.02 2.97-3.75.15-1.45-.41-2.85-1.48-3.78-.24-.21-.27-.57-.06-.81.21-.24.57-.27.81-.06 1.54 1.33 2.34 3.33 2.12 5.41-.14 1.35-.69 2.59-1.79 3.93z" />
               </svg>
             </div>
@@ -176,13 +178,13 @@ export default function Footer() {
             className="w-full pt-[10px] text-center"
             style={{ borderTop: "0.8px solid rgba(0, 0, 0, 0.3)" }}
           >
-            <div className="flex flex-wrap items-center justify-center gap-y-[4px]">
+            <div className="flex flex-wrap items-center justify-center gap-y-[6px]">
               {POLICY_LINKS.map((label, idx) => (
                 <React.Fragment key={label}>
                   <button
                     type="button"
                     onClick={() => setActivePolicy(label)}
-                    className="mx-[6px] text-[12px] text-[rgba(0,0,0,0.6)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                    className="mx-[4px] px-[4px] py-[6px] text-[12px] text-[rgba(0,0,0,0.72)] hover:underline bg-transparent border-0 cursor-pointer"
                   >
                     {label}
                   </button>
@@ -199,14 +201,18 @@ export default function Footer() {
             <button
               type="button"
               onClick={() => setDownloadModalOpen(true)}
-              className="block w-[155px] h-[44px] bg-contain bg-center bg-no-repeat cursor-pointer bg-transparent border-0 p-0"
-              style={{
-                backgroundImage:
-                  "url('https://www.skyexch.biz/assets/5.2.2-btn-appdl-android.DX9R0ry2.png')",
-              }}
+              className="block w-[155px] h-[44px] cursor-pointer bg-transparent border-0 p-0 overflow-hidden"
               aria-label="Download Android APP"
-            />
-            <span className="text-[10px] text-[rgba(0,0,0,0.6)]">
+            >
+              <Image
+                src="https://www.skyexch.biz/assets/5.2.2-btn-appdl-android.DX9R0ry2.png"
+                alt="Download Android APP"
+                width={155}
+                height={44}
+                className="w-[155px] h-[44px] object-contain"
+              />
+            </button>
+            <span className="text-[10px] text-[rgba(0,0,0,0.68)]">
               v1.15 - 2025/09/17 - 3.1MB
             </span>
           </div>

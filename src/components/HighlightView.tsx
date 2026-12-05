@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { MATCHES, MatchEvent, SPORT_META, SportType } from "@/data/sportsData";
 import OddsTable from "./OddsTable";
 import BetSlip, { BetSelection } from "./BetSlip";
@@ -122,10 +123,13 @@ export default function HighlightView({
       <div className="w-full lg:flex-1 min-w-0">
         {/* Sport Highlight Banner (~203.6px height on desktop) */}
         <div className="w-full overflow-hidden mb-[8px] bg-[#1e1e1e] h-[120px] sm:h-[170px] lg:h-[203.625px]">
-          <img
+          <Image
             src={meta.bannerUrl}
             alt="highlight-image"
-            referrerPolicy="no-referrer"
+            width={823}
+            height={204}
+            sizes="(max-width: 1024px) 100vw, 55vw"
+            priority
             className="w-full h-full object-cover block"
           />
         </div>

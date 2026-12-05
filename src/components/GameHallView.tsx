@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import { GAMEHALL_CARDS, PROMO_SLIDES, GameHallCard } from "@/data/gameHallData";
 import { openWhatsApp } from "@/utils/whatsapp";
 import Footer from "./Footer";
@@ -42,12 +43,15 @@ export default function GameHallView({
             className="flex h-full transition-transform duration-500 ease-out"
             style={{ transform: `translateX(-${activeSlide * 100}%)` }}
           >
-            {PROMO_SLIDES.map((slide) => (
-              <div key={slide.id} className="w-full h-full shrink-0">
-                <img
+            {PROMO_SLIDES.map((slide, idx) => (
+              <div key={slide.id} className="w-full h-full shrink-0 relative">
+                <Image
                   src={slide.image}
                   alt={slide.alt}
-                  referrerPolicy="no-referrer"
+                  width={1436}
+                  height={268}
+                  sizes="(max-width: 1024px) 100vw, 75vw"
+                  priority={idx === 0}
                   className="w-full h-full object-cover block"
                 />
               </div>
@@ -106,17 +110,25 @@ export default function GameHallView({
 
         {/* 48-Card Entrance Grid */}
         <div className="entrance-container">
-          {GAMEHALL_CARDS.map((card) => (
+          {GAMEHALL_CARDS.map((card, idx) => (
             <div
               key={card.id}
               onClick={() => handleCardClick(card)}
               className={`entrance-card ${card.colSpan === 2 ? "span-2" : ""}`}
             >
-              <img
+              <Image
                 src={card.image}
                 alt={card.title || card.id}
-                referrerPolicy="no-referrer"
-                loading="lazy"
+                width={card.colSpan === 2 ? 633 : 360}
+                height={280}
+                sizes={
+                  card.colSpan === 2
+                    ? "(max-width: 1024px) 100vw, 38vw"
+                    : "(max-width: 1024px) 50vw, 19vw"
+                }
+                priority={idx < 4}
+                loading={idx < 4 ? "eager" : "lazy"}
+                className="w-full h-full object-cover block"
               />
 
               {/* Sports Top-Right LIVE Overlay */}
