@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import PolicyModal from "./PolicyModal";
 import DownloadAppModal from "./DownloadAppModal";
+import { WHATSAPP_DISPLAY, getWhatsAppUrl } from "@/utils/whatsapp";
 
 const POLICY_LINKS = [
   "Privacy Policy",
@@ -37,7 +38,7 @@ export default function Footer() {
                 <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.4-5.21-4.61-.15-.21-1.24-1.65-1.24-3.15s.79-2.24 1.07-2.54c.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.11.94 2.26.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.46.53-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.15 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.69-.15.28.1 1.78.84 2.09.99.3.15.51.23.58.36.08.13.08.74-.17 1.44z" />
               </svg>
               <a
-                href="https://skybiz.short.gy/web1"
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noreferrer"
                 className="text-[13px] text-[rgba(0,0,0,0.65)] hover:underline"
@@ -46,7 +47,7 @@ export default function Footer() {
               </a>
               <span className="text-[rgba(0,0,0,0.3)]">|</span>
               <a
-                href="https://skybiz.short.gy/web1"
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noreferrer"
                 className="text-[13px] text-[rgba(0,0,0,0.65)] hover:underline"
@@ -67,7 +68,7 @@ export default function Footer() {
                 <path d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2a7 7 0 0 1 14 0v2h-4v8h3c1.66 0 3-1.34 3-3v-7a9 9 0 0 0-9-9z" />
               </svg>
               <a
-                href="https://skybiz.short.gy/skycs"
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noreferrer"
                 className="text-[13px] text-[rgba(0,0,0,0.65)] hover:underline"
@@ -76,7 +77,7 @@ export default function Footer() {
               </a>
               <span className="text-[rgba(0,0,0,0.3)]">|</span>
               <a
-                href="https://skybiz.short.gy/skycs"
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noreferrer"
                 className="text-[13px] text-[rgba(0,0,0,0.65)] hover:underline"
@@ -156,7 +157,7 @@ export default function Footer() {
                     <svg className="w-[11px] h-[11px]" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
                     </svg>
-                    +351926917651 / +351926917279
+                    {WHATSAPP_DISPLAY}
                   </span>
                   <a
                     href="mailto:support@skyexch.art"

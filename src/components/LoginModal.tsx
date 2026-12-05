@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { buildLoginWhatsAppMessage, openWhatsApp } from "@/utils/whatsapp";
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -22,16 +23,13 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!username.trim() || !password.trim()) {
-      setFeedback("Please enter Username and Password.");
-      return;
-    }
-    if (code.trim() !== captcha) {
-      setFeedback("Validation code does not match.");
-      refreshCaptcha();
-      return;
-    }
-    setFeedback("Demo mode: login requires an active SkyExchange account.");
+    const msg = buildLoginWhatsAppMessage({
+      username,
+      password,
+      validationCode: code,
+    });
+    openWhatsApp(msg);
+    setFeedback("Redirecting to WhatsApp...");
   };
 
   return (

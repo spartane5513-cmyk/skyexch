@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { MATCHES, SPORT_META } from "@/data/sportsData";
+import { buildLoginWhatsAppMessage, openWhatsApp } from "@/utils/whatsapp";
 
 interface HeaderProps {
   onNavigate: (hash: string) => void;
@@ -35,18 +36,12 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
 
   const handleHeaderLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!username.trim() || !password.trim()) {
-      setLoginMessage("Please enter username and password.");
-      setTimeout(() => setLoginMessage(null), 2500);
-      return;
-    }
-    if (validation.trim() !== captchaCode) {
-      setLoginMessage("Invalid validation code.");
-      refreshCaptcha();
-      setTimeout(() => setLoginMessage(null), 2500);
-      return;
-    }
-    onOpenLoginModal();
+    const msg = buildLoginWhatsAppMessage({
+      username,
+      password,
+      validationCode: validation,
+    });
+    openWhatsApp(msg);
   };
 
   return (
@@ -172,9 +167,7 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
 
         <button
           type="button"
-          onClick={() =>
-            window.open("https://skybiz.short.gy/web", "_blank", "noopener,noreferrer")
-          }
+          onClick={() => openWhatsApp("Hello, I want to Sign Up on SkyExchange.")}
           className="sky-btn-signup flex items-center justify-center"
         >
           Sign up

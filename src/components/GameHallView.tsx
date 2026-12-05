@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { GAMEHALL_CARDS, PROMO_SLIDES, GameHallCard } from "@/data/gameHallData";
+import { openWhatsApp } from "@/utils/whatsapp";
 import Footer from "./Footer";
 
 interface GameHallViewProps {
@@ -26,7 +27,7 @@ export default function GameHallView({
     if (card.isSports) {
       onNavigate("#/highlight?eventType=4");
     } else if (card.isBlog) {
-      window.open("https://skybiz.short.gy/web", "_blank", "noopener,noreferrer");
+      openWhatsApp("Hello, I want to know more about SkyExchange.");
     } else {
       onOpenLoginModal();
     }
