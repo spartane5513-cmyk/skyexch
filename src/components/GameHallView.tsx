@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { GAMEHALL_CARDS, PROMO_SLIDES, GameHallCard } from "@/data/gameHallData";
+import Footer from "./Footer";
 
 interface GameHallViewProps {
   onNavigate: (hash: string) => void;
@@ -30,21 +31,21 @@ export default function GameHallView({
   };
 
   return (
-    <div className="w-full flex justify-center py-[12px] px-[12px]">
+    <div className="w-full flex justify-center">
       <div className="w-full max-w-[1137.43px] lg:w-[74.791666666%] lg:min-w-[960px]">
         {/* Promo Carousel */}
-        <div className="relative w-full overflow-hidden mb-[15px] bg-[#1e1e1e] select-none">
+        <div className="relative w-full overflow-hidden mb-[15px] bg-[#1e1e1e] select-none aspect-[1436/268]">
           <div
-            className="flex transition-transform duration-500 ease-out"
+            className="flex h-full transition-transform duration-500 ease-out"
             style={{ transform: `translateX(-${activeSlide * 100}%)` }}
           >
             {PROMO_SLIDES.map((slide) => (
-              <div key={slide.id} className="w-full shrink-0">
+              <div key={slide.id} className="w-full h-full shrink-0">
                 <img
                   src={slide.image}
                   alt={slide.alt}
                   referrerPolicy="no-referrer"
-                  className="w-full h-auto max-h-[260px] object-cover block"
+                  className="w-full h-full object-cover block"
                 />
               </div>
             ))}
@@ -155,8 +156,10 @@ export default function GameHallView({
             </div>
           ))}
         </div>
+
+        {/* Footer inside the 74.79% column */}
+        <Footer />
       </div>
     </div>
   );
 }
-

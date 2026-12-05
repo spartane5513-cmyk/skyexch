@@ -70,13 +70,10 @@ export default function HomePage() {
 
       <main className="flex-1 w-full">
         {isGameHall && (
-          <>
-            <GameHallView
-              onNavigate={navigate}
-              onOpenLoginModal={() => setLoginModalOpen(true)}
-            />
-            <Footer />
-          </>
+          <GameHallView
+            onNavigate={navigate}
+            onOpenLoginModal={() => setLoginModalOpen(true)}
+          />
         )}
 
         {isInPlay && (

@@ -82,7 +82,6 @@ body {
 .sky-navbar {
   background: linear-gradient(rgb(255, 204, 46) 0%, rgb(255, 189, 20) 100%);
   height: 30px;
-  padding: 0 20px;
 }
 
 .sky-nav-item {
@@ -175,12 +174,12 @@ body {
   overflow: hidden;
   cursor: pointer;
   background-color: #1a1a1a;
-  height: 215px;
+  height: 216.21px;
 }
 
 .entrance-card.span-2 {
   grid-column: span 2 / span 2;
-  height: 216px;
+  height: 216.21px;
 }
 
 .entrance-card img {
@@ -366,4 +365,27 @@ body {
 
 .live-pulse-dot {
   animation: pulseLive 1.4s infinite ease-in-out;
+}
+
+.policy-modal-body p {
+  padding-bottom: 7px;
+  margin: 0;
+}
+
+.policy-modal-body h3,
+.policy-modal-body h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e1e1e;
+  margin: 12px 0 6px 0;
+}
+
+.policy-modal-body ul,
+.policy-modal-body ol {
+  padding-left: 20px;
+  margin-bottom: 8px;
+}
+
+.policy-modal-body li {
+  margin-bottom: 4px;
 }
