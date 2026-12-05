@@ -3,12 +3,13 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Header from "@/components/Header";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import LoginModal from "@/components/LoginModal";
 import GameHallView from "@/components/GameHallView";
 import InPlayView from "@/components/InPlayView";
 import MultiMarketView from "@/components/MultiMarketView";
 import HighlightView from "@/components/HighlightView";
+import MatchDetailView from "@/components/MatchDetailView";
+import { MatchEvent } from "@/data/sportsData";
 
 function normalizeHash(rawHash: string): string {
   if (!rawHash || rawHash === "#" || rawHash === "#/" || rawHash === "#/home") {
@@ -20,6 +21,7 @@ function normalizeHash(rawHash: string): string {
 export default function HomePage() {
   const [route, setRoute] = useState<string>("#/gameHall");
   const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const [pinnedIds, setPinnedIds] = useState<string[]>([]);
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -44,10 +46,26 @@ export default function HomePage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
+  const openMatch = useCallback(
+    (match: MatchEvent) => {
+      navigate(`#/fullMarket/${match.id}`);
+    },
+    [navigate]
+  );
+
+  const togglePin = useCallback((matchId: string) => {
+    setPinnedIds((prev) =>
+      prev.includes(matchId)
+        ? prev.filter((id) => id !== matchId)
+        : [...prev, matchId]
+    );
+  }, []);
+
   const isGameHall = route === "#/gameHall";
   const isInPlay = route.startsWith("#/inPlay");
   const isMultiMarket = route.startsWith("#/multiMarket");
   const isHighlight = route.startsWith("#/highlight");
+  const isFullMarket = route.startsWith("#/fullMarket/");
 
   let highlightEventType = "4";
   if (isHighlight) {
@@ -55,6 +73,10 @@ export default function HomePage() {
     const params = new URLSearchParams(queryPart);
     highlightEventType = params.get("eventType") || "4";
   }
+
+  const fullMarketMatchId = isFullMarket
+    ? route.replace("#/fullMarket/", "").split("?")[0]
+    : "";
 
   return (
     <div className="min-h-screen flex flex-col bg-[#eeeeee]">
@@ -77,25 +99,38 @@ export default function HomePage() {
         )}
 
         {isInPlay && (
-          <>
-            <InPlayView onOpenLoginModal={() => setLoginModalOpen(true)} />
-            <Footer />
-          </>
+          <InPlayView
+            onOpenLoginModal={() => setLoginModalOpen(true)}
+            onOpenMatch={openMatch}
+            pinnedIds={pinnedIds}
+            onTogglePin={togglePin}
+          />
         )}
 
         {isMultiMarket && (
-          <>
-            <MultiMarketView
-              onNavigate={navigate}
-              onOpenLoginModal={() => setLoginModalOpen(true)}
-            />
-            <Footer />
-          </>
+          <MultiMarketView
+            onNavigate={navigate}
+            onOpenLoginModal={() => setLoginModalOpen(true)}
+            onOpenMatch={openMatch}
+            pinnedIds={pinnedIds}
+            onTogglePin={togglePin}
+          />
         )}
 
         {isHighlight && (
           <HighlightView
             eventType={highlightEventType}
+            onNavigate={navigate}
+            onOpenLoginModal={() => setLoginModalOpen(true)}
+            onOpenMatch={openMatch}
+            pinnedIds={pinnedIds}
+            onTogglePin={togglePin}
+          />
+        )}
+
+        {isFullMarket && (
+          <MatchDetailView
+            matchId={fullMarketMatchId}
             onNavigate={navigate}
             onOpenLoginModal={() => setLoginModalOpen(true)}
           />
