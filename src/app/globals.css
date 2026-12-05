@@ -1,26 +1,369 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #eeeeee;
+  color: #1e1e1e;
+  font-family: Tahoma, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Header & Navbar exact gradients */
+.sky-header {
+  background: linear-gradient(rgb(56, 56, 56) 0%, rgb(1, 1, 1) 100%);
+  height: 74px;
+  padding: 0 20px;
+}
+
+.sky-search-input {
+  background-color: #ffffff;
+  border: 0.8px solid #bbbbbb;
+  border-radius: 4px;
+  box-shadow: rgba(0, 0, 0, 0.5) 0px 1px 0px 0px inset;
+  font-size: 12px;
+  height: 25px;
+  padding: 0 6px 0 24px;
+  color: #1e1e1e;
+  outline: none;
+}
+
+.sky-login-input {
+  background-color: #ffffff;
+  border: 0.8px solid #bbbbbb;
+  border-radius: 4px;
+  box-shadow: rgba(0, 0, 0, 0.5) 0px 1px 0px 0px inset;
+  font-size: 12px;
+  height: 25px;
+  padding: 0 6px;
+  color: #1e1e1e;
+  outline: none;
+}
+
+.sky-btn-login {
+  background: linear-gradient(rgb(247, 36, 36) 0%, rgb(187, 28, 0) 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 4px;
+  height: 25px;
+  width: 80px;
+  border: none;
+  cursor: pointer;
+}
+
+.sky-btn-login:hover {
+  filter: brightness(1.08);
+}
+
+.sky-btn-signup {
+  background: linear-gradient(rgb(102, 102, 102) 0%, rgb(51, 51, 51) 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 4px;
+  height: 25px;
+  width: 80px;
+  border: none;
+  cursor: pointer;
+}
+
+.sky-btn-signup:hover {
+  filter: brightness(1.1);
+}
+
+.sky-navbar {
+  background: linear-gradient(rgb(255, 204, 46) 0%, rgb(255, 189, 20) 100%);
+  height: 30px;
+  padding: 0 20px;
+}
+
+.sky-nav-item {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e1e1e;
+  height: 30px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sky-nav-item:hover {
+  background-color: rgba(255, 220, 122, 0.6);
+}
+
+.sky-nav-item.selected {
+  background-color: rgb(255, 220, 122);
+  box-shadow: rgba(83, 33, 33, 0.8) 0px 0px 5px 0px inset;
+}
+
+.sky-tag-live {
+  background: linear-gradient(rgb(248, 45, 45) 0%, rgb(234, 10, 10) 100%);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 0 3px 3px 0;
+  padding: 1px 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  line-height: 1.2;
+}
+
+.sky-one-click-btn {
+  background: linear-gradient(rgb(77, 77, 77) 0%, rgb(30, 30, 30) 100%);
+  color: #ffb80c;
+  font-size: 12px;
+  font-weight: 700;
+  height: 30px;
+  width: 126px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  border: none;
+}
+
+.sky-setting-btn {
+  color: #1e1e1e;
+  font-size: 12px;
+  font-weight: 700;
+  height: 30px;
+  width: 81px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sky-setting-btn:hover {
+  background-color: rgba(255, 220, 122, 0.5);
+}
+
+/* GameHall Cards */
+.entrance-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  .entrance-container {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.entrance-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #1a1a1a;
+  height: 215px;
+}
+
+.entrance-card.span-2 {
+  grid-column: span 2 / span 2;
+  height: 216px;
+}
+
+.entrance-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.entrance-card:hover img {
+  transform: scale(1.03);
+}
+
+.entrance-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0) 4%, rgb(0, 0, 0) 97%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.entrance-title {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  padding-left: 6px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.entrance-hint {
+  background-color: #ffb80c;
+  color: #1e1e1e;
+  font-size: 12px;
+  font-weight: 700;
+  width: 80px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sports-live-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 120px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.82) 50%, #000);
+  padding: 6px 8px 14px 8px;
+  color: #ffffff;
+  font-size: 11px;
+}
+
+/* In-Play & Highlights Tables */
+.inplay-tabs-container {
+  display: inline-flex;
+  border: 0.8px solid #3b5160;
+  border-radius: 3px;
+  overflow: hidden;
+  height: 28.6px;
+}
+
+.inplay-tab {
+  background-color: #ffffff;
+  color: #3b5160;
+  font-size: 13px;
+  font-weight: 700;
+  height: 27px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  border-right: 0.8px solid #3b5160;
+}
+
+.inplay-tab:last-child {
+  border-right: none;
+}
+
+.inplay-tab:hover:not(.selected) {
+  text-decoration: underline;
+}
+
+.inplay-tab.selected {
+  background-color: #3b5160;
+  color: #ffffff;
+}
+
+.in-play-table-label {
+  background-color: #243a48;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 400;
+  height: 25px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+}
+
+.list-table-header {
+  background-color: #ced5da;
+  color: #243a48;
+  height: 26.6px;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.exchange-bet-info {
+  width: 59.75px;
+  height: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-left: 1px solid #ffffff;
+  user-select: none;
+}
+
+.exchange-bet-info.back-1 {
+  background-color: #72bbef;
+  color: #1e1e1e;
+}
+
+.exchange-bet-info.back-1:hover {
+  background-color: #5ab0ec;
+}
+
+.exchange-bet-info.lay-1 {
+  background-color: #faa9ba;
+  color: #1e1e1e;
+}
+
+.exchange-bet-info.lay-1:hover {
+  background-color: #f893a8;
+}
+
+.exchange-bet-info.back-empty {
+  background-color: #b7d5eb;
+  color: #777777;
+  cursor: default;
+}
+
+.exchange-bet-info.lay-empty {
+  background-color: #efd3d9;
+  color: #777777;
+  cursor: default;
+}
+
+.bet-slip-header {
+  background: linear-gradient(rgb(45, 74, 92), rgb(32, 56, 70));
+  height: 26px;
+  padding: 0 10px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sports-highlight-bar {
+  background-color: #ffb80c;
+  height: 31px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@keyframes pulseLive {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.live-pulse-dot {
+  animation: pulseLive 1.4s infinite ease-in-out;
 }
