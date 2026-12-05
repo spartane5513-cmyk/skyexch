@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 
 interface NavbarProps {
   currentRoute: string;
@@ -13,6 +13,7 @@ export default function Navbar({
   onNavigate,
   onOpenLoginModal,
 }: NavbarProps) {
+  const [oneClickChecked, setOneClickChecked] = useState(false);
   const isHome = currentRoute === "#/gameHall" || currentRoute === "#/home" || currentRoute === "";
   const isInPlay = currentRoute.startsWith("#/inPlay");
   const isMulti = currentRoute.startsWith("#/multiMarket");
@@ -99,11 +100,14 @@ export default function Navbar({
 
           <button
             type="button"
-            onClick={onOpenLoginModal}
+            onClick={() => {
+              setOneClickChecked((c) => !c);
+              onOpenLoginModal();
+            }}
             className="sky-one-click-btn"
           >
             <span className="w-[12px] h-[12px] border border-[#ffb80c] rounded-[2px] inline-flex items-center justify-center text-[9px]">
-              ✓
+              {oneClickChecked ? "✓" : ""}
             </span>
             <span>One Click Bet</span>
           </button>

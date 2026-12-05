@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import PolicyModal from "./PolicyModal";
+import DownloadAppModal from "./DownloadAppModal";
 
 const POLICY_LINKS = [
   "Privacy Policy",
@@ -16,6 +17,7 @@ const POLICY_LINKS = [
 
 export default function Footer() {
   const [activePolicy, setActivePolicy] = useState<string | null>(null);
+  const [downloadModalOpen, setDownloadModalOpen] = useState(false);
 
   return (
     <>
@@ -211,10 +213,10 @@ export default function Footer() {
 
           {/* Download Android APP */}
           <div className="flex flex-col items-center gap-[4px] mt-[14px]">
-            <a
-              href="#download-app"
-              onClick={(e) => e.preventDefault()}
-              className="block w-[155px] h-[44px] bg-contain bg-center bg-no-repeat cursor-pointer"
+            <button
+              type="button"
+              onClick={() => setDownloadModalOpen(true)}
+              className="block w-[155px] h-[44px] bg-contain bg-center bg-no-repeat cursor-pointer bg-transparent border-0 p-0"
               style={{
                 backgroundImage:
                   "url('https://www.skyexch.biz/assets/5.2.2-btn-appdl-android.DX9R0ry2.png')",
@@ -231,6 +233,10 @@ export default function Footer() {
       <PolicyModal
         policyKey={activePolicy}
         onClose={() => setActivePolicy(null)}
+      />
+      <DownloadAppModal
+        isOpen={downloadModalOpen}
+        onClose={() => setDownloadModalOpen(false)}
       />
     </>
   );

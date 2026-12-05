@@ -25,6 +25,8 @@ export default function GameHallView({
   const handleCardClick = (card: GameHallCard) => {
     if (card.isSports) {
       onNavigate("#/highlight?eventType=4");
+    } else if (card.isBlog) {
+      window.open("https://skybiz.short.gy/web", "_blank", "noopener,noreferrer");
     } else {
       onOpenLoginModal();
     }

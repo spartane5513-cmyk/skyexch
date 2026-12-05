@@ -172,7 +172,9 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
 
         <button
           type="button"
-          onClick={() => onNavigate("#/gameHall")}
+          onClick={() =>
+            window.open("https://skybiz.short.gy/web", "_blank", "noopener,noreferrer")
+          }
           className="sky-btn-signup flex items-center justify-center"
         >
           Sign up
