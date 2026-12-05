@@ -45,27 +45,27 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
   };
 
   return (
-    <header className="sky-header w-full flex items-center justify-between relative z-30">
+    <header className="sky-header w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-[8px] lg:gap-0 relative z-30">
       {/* Left: Logo + Search Events */}
-      <div className="flex items-center">
+      <div className="flex items-center w-full lg:w-auto">
         <a
           href="#/gameHall"
           onClick={(e) => {
             e.preventDefault();
             onNavigate("#/gameHall");
           }}
-          className="flex items-center mr-[15px] shrink-0"
+          className="flex items-center mr-[10px] sm:mr-[15px] shrink-0"
           title="SkyExchange"
         >
           <img
             src="https://www.skyexch.biz/source/labels/skyexchange/desktop/images/logo.png"
             alt="SKYEXCH"
             referrerPolicy="no-referrer"
-            className="w-[56px] h-[54px] object-contain"
+            className="w-[42px] h-[40px] sm:w-[56px] sm:h-[54px] object-contain"
           />
         </a>
 
-        <div className="relative">
+        <div className="relative flex-1 sm:flex-initial">
           <svg
             className="w-[14px] h-[14px] text-[#666666] absolute left-[7px] top-1/2 -translate-y-1/2 pointer-events-none"
             viewBox="0 0 24 24"
@@ -83,11 +83,11 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
             onFocus={() => setSearchFocused(true)}
             onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
             placeholder="Search Events"
-            className="sky-search-input w-[280px]"
+            className="sky-search-input w-full sm:w-[280px]"
           />
 
           {searchFocused && searchQuery.trim().length > 0 && (
-            <div className="absolute left-0 top-[28px] w-[320px] bg-white border border-[#bbbbbb] rounded shadow-lg z-50 max-h-[280px] overflow-y-auto">
+            <div className="absolute left-0 top-[28px] w-full sm:w-[320px] bg-white border border-[#bbbbbb] rounded shadow-lg z-50 max-h-[280px] overflow-y-auto">
               {searchResults.length === 0 ? (
                 <div className="px-3 py-2 text-[12px] text-[#666666]">
                   No matching events found.
@@ -117,8 +117,11 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
       </div>
 
       {/* Right: Login Form + Sign up */}
-      <form onSubmit={handleHeaderLogin} className="flex items-center gap-[6px]">
-        <div className="flex items-center mr-[2px] text-[#ffb80c]">
+      <form
+        onSubmit={handleHeaderLogin}
+        className="flex flex-wrap items-center gap-[6px] w-full lg:w-auto lg:justify-end"
+      >
+        <div className="hidden sm:flex items-center mr-[2px] text-[#ffb80c]">
           <svg className="w-[16px] h-[16px]" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
           </svg>
@@ -129,24 +132,24 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder="Username"
-          className="sky-login-input w-[116px]"
+          className="sky-login-input flex-1 min-w-[95px] sm:flex-initial sm:w-[116px]"
         />
         <input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
-          className="sky-login-input w-[116px]"
+          className="sky-login-input flex-1 min-w-[95px] sm:flex-initial sm:w-[116px]"
         />
 
-        <div className="relative flex items-center">
+        <div className="relative flex items-center flex-1 min-w-[95px] sm:flex-initial">
           <input
             type="text"
             value={validation}
             onChange={(e) => setValidation(e.target.value)}
             placeholder="Validation"
             maxLength={4}
-            className="sky-login-input w-[108px] pr-[46px]"
+            className="sky-login-input w-full sm:w-[108px] pr-[46px]"
           />
           <button
             type="button"
@@ -158,7 +161,10 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
           </button>
         </div>
 
-        <button type="submit" className="sky-btn-login flex items-center justify-center gap-1">
+        <button
+          type="submit"
+          className="sky-btn-login flex items-center justify-center gap-1 shrink-0"
+        >
           <span>Login</span>
           <svg className="w-[12px] h-[12px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />
@@ -168,7 +174,7 @@ export default function Header({ onNavigate, onOpenLoginModal }: HeaderProps) {
         <button
           type="button"
           onClick={() => openWhatsApp("Hello, I want to Sign Up on SkyExchange.")}
-          className="sky-btn-signup flex items-center justify-center"
+          className="sky-btn-signup flex items-center justify-center shrink-0"
         >
           Sign up
         </button>

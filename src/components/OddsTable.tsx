@@ -30,7 +30,9 @@ export default function OddsTable({
       {/* Sport Header Bar */}
       <div className="in-play-table-label">{title}</div>
 
-      {/* Table Column Header */}
+      <div className="w-full overflow-x-auto">
+        <div className="min-w-[640px]">
+          {/* Table Column Header */}
       <div className="list-table-header flex items-center justify-between border-b border-[#bfc7cd]">
         <div className="flex-1 min-w-0" />
         <div className="w-[100px] text-center shrink-0">Matched</div>
@@ -176,7 +178,9 @@ export default function OddsTable({
             </div>
           );
         })}
+        </div>
       </div>
     </div>
+  </div>
   );
 }

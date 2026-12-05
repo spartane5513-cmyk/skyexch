@@ -25,28 +25,30 @@ export default function MultiMarketView({
   const pinnedMatches = MATCHES.filter((m) => pinnedIds.includes(m.id));
 
   return (
-    <div className="w-full max-w-[97.916666666%] xl:min-w-[1350px] mx-auto px-[16px] pt-[10px] flex items-start gap-[15px]">
-      {/* Left Sports Sidebar (245.587px) */}
-      <aside className="w-[245.587px] shrink-0 bg-white border border-[#d4d4d4]">
+    <div className="w-full max-w-[1504px] mx-auto px-[8px] sm:px-[16px] pt-[10px] flex flex-col lg:flex-row items-start gap-[15px]">
+      {/* Left Sports Sidebar (245.587px on desktop) */}
+      <aside className="w-full lg:w-[245.587px] shrink-0 bg-white border border-[#d4d4d4]">
         <div className="bg-black text-white text-[12px] h-[25px] px-[10px] flex items-center border-b border-[#eee1c0]">
           Sports
         </div>
-        {(["cricket", "soccer", "tennis"] as SportType[]).map((sportKey) => (
-          <button
-            key={sportKey}
-            type="button"
-            onClick={() =>
-              onNavigate(`#/highlight?eventType=${SPORT_META[sportKey].eventType}`)
-            }
-            className="w-full bg-white text-[#222222] text-[12px] h-[25px] px-[10px] flex items-center border-b border-[#eee1c0] hover:bg-[#fff6d6] cursor-pointer text-left"
-          >
-            {SPORT_META[sportKey].label}
-          </button>
-        ))}
+        <div className="flex lg:flex-col overflow-x-auto no-scrollbar">
+          {(["cricket", "soccer", "tennis"] as SportType[]).map((sportKey) => (
+            <button
+              key={sportKey}
+              type="button"
+              onClick={() =>
+                onNavigate(`#/highlight?eventType=${SPORT_META[sportKey].eventType}`)
+              }
+              className="flex-1 lg:w-full bg-white text-[#222222] text-[12px] h-[28px] lg:h-[25px] px-[10px] flex items-center justify-center lg:justify-start border-r lg:border-r-0 lg:border-b border-[#eee1c0] hover:bg-[#fff6d6] cursor-pointer text-left whitespace-nowrap"
+            >
+              {SPORT_META[sportKey].label}
+            </button>
+          ))}
+        </div>
       </aside>
 
       {/* Center Multi Markets Area (transparent background matching skyexch.biz) */}
-      <div className="flex-1 min-w-0">
+      <div className="w-full lg:flex-1 min-w-0">
         <div className="text-[13px] font-bold py-[5px] leading-[15.6px] text-[#1e1e1e]">
           Multi Markets
         </div>

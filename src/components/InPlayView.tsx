@@ -49,12 +49,12 @@ export default function InPlayView({
   };
 
   return (
-    <div className="w-full max-w-[97.916666666%] xl:min-w-[1350px] mx-auto px-[16px] pt-[10px] flex items-start gap-[15px]">
+    <div className="w-full max-w-[1504px] mx-auto px-[8px] sm:px-[16px] pt-[10px] flex flex-col lg:flex-row items-start gap-[15px]">
       {/* Left Main Market Area */}
-      <div className="flex-1 min-w-0">
+      <div className="w-full lg:flex-1 min-w-0">
         {/* Sub-Tabs */}
         <div className="mb-[10px]">
-          <div className="inplay-tabs-container w-[40%] min-w-[320px] max-w-[434px]">
+          <div className="inplay-tabs-container w-full sm:w-[40%] sm:min-w-[320px] sm:max-w-[434px]">
             <button
               type="button"
               onClick={() => setActiveTab("inplay")}
@@ -229,9 +229,9 @@ export default function InPlayView({
                 flatMatches.map((m) => (
                   <div
                     key={m.id}
-                    className="px-[10px] py-[8px] border-b border-[#e5e5e5] hover:bg-[#f9f9f9] flex items-center gap-[10px] text-[12px]"
+                    className="px-[10px] py-[8px] border-b border-[#e5e5e5] hover:bg-[#f9f9f9] flex flex-wrap items-center gap-x-[8px] gap-y-[2px] text-[12px]"
                   >
-                    <span className="text-[#555555] w-[110px] shrink-0">
+                    <span className="text-[#555555] sm:w-[110px] shrink-0">
                       {m.timeText}
                     </span>
                     <span className="text-[#1e1e1e] font-bold">

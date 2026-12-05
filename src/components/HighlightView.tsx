@@ -58,9 +58,9 @@ export default function HighlightView({
       : "Time";
 
   return (
-    <div className="w-full max-w-[97.916666666%] xl:min-w-[1350px] mx-auto px-[16px] pt-[10px] flex items-start gap-[15px]">
-      {/* Left Sports Sidebar (245.587px, no arrow icons) */}
-      <aside className="w-[245.587px] shrink-0 bg-white border border-[#d4d4d4]">
+    <div className="w-full max-w-[1504px] mx-auto px-[8px] sm:px-[16px] pt-[10px] flex flex-col lg:flex-row items-start gap-[15px]">
+      {/* Left Sports Sidebar (245.587px on desktop, compact horizontal strip on mobile) */}
+      <aside className="w-full lg:w-[245.587px] shrink-0 bg-white border border-[#d4d4d4]">
         <div className="bg-black text-white text-[12px] h-[25px] px-[10px] flex items-center border-b border-[#eee1c0]">
           Sports
         </div>
@@ -98,28 +98,30 @@ export default function HighlightView({
           Common
         </div>
 
-        {meta.leagues.map((league) => (
-          <button
-            key={league}
-            type="button"
-            onClick={() =>
-              setSelectedLeague((prev) => (prev === league ? "ALL" : league))
-            }
-            className={`w-full text-[12px] min-h-[25px] py-[4px] px-[10px] flex items-center border-b border-[#eee1c0] hover:bg-[#fff6d6] cursor-pointer text-left ${
-              selectedLeague === league
-                ? "bg-[#fff2c2] font-bold text-[#1e1e1e]"
-                : "bg-white text-[#222222]"
-            }`}
-          >
-            <span className="truncate">{league}</span>
-          </button>
-        ))}
+        <div className="flex lg:flex-col overflow-x-auto no-scrollbar">
+          {meta.leagues.map((league) => (
+            <button
+              key={league}
+              type="button"
+              onClick={() =>
+                setSelectedLeague((prev) => (prev === league ? "ALL" : league))
+              }
+              className={`shrink-0 lg:w-full text-[12px] min-h-[25px] py-[4px] px-[10px] flex items-center border-r lg:border-r-0 lg:border-b border-[#eee1c0] hover:bg-[#fff6d6] cursor-pointer text-left ${
+                selectedLeague === league
+                  ? "bg-[#fff2c2] font-bold text-[#1e1e1e]"
+                  : "bg-white text-[#222222]"
+              }`}
+            >
+              <span className="truncate">{league}</span>
+            </button>
+          ))}
+        </div>
       </aside>
 
       {/* Center Highlight Banner + Sports Highlights Bar + Events Table + Footer */}
-      <div className="flex-1 min-w-0">
-        {/* Sport Highlight Banner (~203.6px height) */}
-        <div className="w-full overflow-hidden mb-[8px] bg-[#1e1e1e] h-[203.625px]">
+      <div className="w-full lg:flex-1 min-w-0">
+        {/* Sport Highlight Banner (~203.6px height on desktop) */}
+        <div className="w-full overflow-hidden mb-[8px] bg-[#1e1e1e] h-[120px] sm:h-[170px] lg:h-[203.625px]">
           <img
             src={meta.bannerUrl}
             alt="highlight-image"

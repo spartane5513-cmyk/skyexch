@@ -55,9 +55,9 @@ export default function MatchDetailView({
   ].filter((r) => fancyFilter === "All" || r.category === fancyFilter);
 
   return (
-    <div className="w-full max-w-[97.916666666%] xl:min-w-[1350px] mx-auto px-[16px] pt-[10px] flex items-start gap-[15px]">
+    <div className="w-full max-w-[1504px] mx-auto px-[8px] sm:px-[16px] pt-[10px] flex flex-col lg:flex-row items-start gap-[15px]">
       {/* Left Breadcrumb Sidebar */}
-      <aside className="w-[245.587px] shrink-0 bg-white border border-[#d4d4d4]">
+      <aside className="hidden lg:block w-[245.587px] shrink-0 bg-white border border-[#d4d4d4]">
         <div className="bg-black text-white text-[12px] h-[25px] px-[10px] flex items-center border-b border-[#eee1c0]">
           Sports
         </div>
@@ -87,7 +87,7 @@ export default function MatchDetailView({
       </aside>
 
       {/* Center Market Detail */}
-      <div className="flex-1 min-w-0">
+      <div className="w-full lg:flex-1 min-w-0">
         {/* Live Scoreboard Banner */}
         {match.isInPlay && (
           <div className="w-full bg-gradient-to-r from-[#13222c] via-[#1d3544] to-[#13222c] text-white p-[14px] mb-[6px] rounded-[2px] flex items-center justify-between">
@@ -118,7 +118,8 @@ export default function MatchDetailView({
         </div>
 
         {/* Match Odds (3-depth Back/Lay Table) */}
-        <div className="bg-white border border-[#d4d4d4] mb-[10px]">
+        <div className="bg-white border border-[#d4d4d4] mb-[10px] overflow-x-auto">
+          <div className="min-w-[600px]">
           <div className="in-play-table-label justify-between">
             <span className="font-bold">Match Odds</span>
             <span className="text-[11px] text-[#dbe6ed]">
@@ -224,6 +225,7 @@ export default function MatchDetailView({
               </div>
             );
           })}
+          </div>
         </div>
 
         {/* Bookmaker Market */}
@@ -320,7 +322,7 @@ export default function MatchDetailView({
 
           {/* Teal Filter Bar */}
           <div
-            className="h-[29.4px] px-[8px] flex items-center gap-[6px]"
+            className="h-[29.4px] px-[8px] flex items-center gap-[6px] overflow-x-auto no-scrollbar"
             style={{ backgroundColor: "rgb(10, 146, 165)" }}
           >
             {FANCY_FILTERS.map((f) => {

@@ -28,9 +28,9 @@ export default function Navbar({
 
   return (
     <nav className="sky-navbar w-full mb-[1px] select-none">
-      <div className="h-full flex items-center justify-between ml-[16px] mr-[40px]">
+      <div className="h-full flex items-center justify-between px-[8px] lg:px-0 lg:ml-[16px] lg:mr-[40px] gap-[8px]">
         {/* Left Navigation Links */}
-        <div className="flex items-center h-full">
+        <div className="flex items-center h-[30px] overflow-x-auto no-scrollbar flex-1 lg:flex-initial">
           <a
             href="#/gameHall"
             onClick={(e) => navClick(e, "#/gameHall")}
@@ -93,8 +93,8 @@ export default function Navbar({
         </div>
 
         {/* Right Navigation Controls */}
-        <div className="flex items-center h-full">
-          <span className="text-[12px] text-[#1e1e1e] px-[10px] whitespace-nowrap">
+        <div className="flex items-center h-[30px] shrink-0">
+          <span className="hidden md:inline-block text-[12px] text-[#1e1e1e] px-[10px] whitespace-nowrap">
             Time Zone : <strong className="font-bold">GMT+5:30</strong>
           </span>
 

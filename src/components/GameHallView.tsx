@@ -35,7 +35,7 @@ export default function GameHallView({
 
   return (
     <div className="w-full flex justify-center">
-      <div className="w-full max-w-[1137.43px] lg:w-[74.791666666%] lg:min-w-[960px]">
+      <div className="w-full px-[8px] sm:px-[12px] lg:px-0 max-w-[1137.43px] lg:w-[74.791666666%] lg:min-w-[960px]">
         {/* Promo Carousel */}
         <div className="relative w-full overflow-hidden mb-[15px] bg-[#1e1e1e] select-none aspect-[1436/268]">
           <div

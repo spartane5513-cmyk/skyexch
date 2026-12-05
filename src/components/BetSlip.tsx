@@ -33,8 +33,9 @@ export default function BetSlip({
 
   return (
     <aside
-      className="w-[320px] xl:w-[390.4px] shrink-0 bg-white self-start flex flex-col"
-      style={{ minHeight: collapsed ? "auto" : "613px" }}
+      className={`w-full lg:w-[320px] xl:w-[390.4px] shrink-0 bg-white self-start flex flex-col ${
+        collapsed ? "" : "lg:min-h-[613px]"
+      }`}
     >
       <div
         className="h-[26px] px-[10px] flex items-center justify-between text-white text-[12px]"

@@ -22,7 +22,7 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="w-full pt-[20px] pb-[28px] text-center text-[rgba(0,0,0,0.6)] text-[12px]">
+      <footer className="w-full pt-[20px] pb-[28px] px-[8px] sm:px-0 text-center text-[rgba(0,0,0,0.6)] text-[12px]">
         <div className="w-full max-w-[692px] mx-auto flex flex-col items-center">
           {/* Support Cards (.supports-list-wrap) */}
           <div className="w-full flex flex-col gap-[8px] mb-[20px]">
@@ -86,27 +86,13 @@ export default function Footer() {
               </a>
             </div>
 
-            {/* Row 3: Email & Instagram (2-col) */}
-            <div className="w-full grid grid-cols-2 gap-[8px]">
-              <a
-                href="mailto:info@skyexchange.com"
-                className="h-[58px] px-[14px] py-[7px] rounded-[8px] flex items-center justify-center gap-[10px] text-[13px] text-[rgba(0,0,0,0.65)] hover:underline"
-                style={{
-                  backgroundColor: "rgba(255, 255, 255, 0.5)",
-                  border: "0.8px solid rgba(0, 0, 0, 0.3)",
-                }}
-              >
-                <svg className="w-[24px] h-[24px] text-[#939393]" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                </svg>
-                <span>Email</span>
-              </a>
-
+            {/* Row 3: Instagram */}
+            <div className="w-full">
               <a
                 href="https://www.instagram.com/skyexchoffficial"
                 target="_blank"
                 rel="noreferrer"
-                className="h-[58px] px-[14px] py-[7px] rounded-[8px] flex items-center justify-center gap-[10px] text-[13px] text-[rgba(0,0,0,0.65)] hover:underline"
+                className="w-full h-[58px] px-[14px] py-[7px] rounded-[8px] flex items-center justify-center gap-[10px] text-[13px] text-[rgba(0,0,0,0.65)] hover:underline"
                 style={{
                   backgroundColor: "rgba(255, 255, 255, 0.5)",
                   border: "0.8px solid rgba(0, 0, 0, 0.3)",
@@ -150,23 +136,19 @@ export default function Footer() {
                 </p>
 
                 <div
-                  className="w-full max-w-[400px] ml-auto mt-[7px] pt-[7px] flex flex-wrap items-center justify-between gap-[8px] text-[11px]"
+                  className="w-full max-w-[400px] ml-auto mt-[7px] pt-[7px] flex flex-wrap items-center justify-end gap-[8px] text-[11px]"
                   style={{ borderTop: "0.8px solid rgba(0, 0, 0, 0.3)" }}
                 >
-                  <span className="inline-flex items-center gap-[4px]">
+                  <a
+                    href={getWhatsAppUrl()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-[4px] hover:underline text-[rgba(0,0,0,0.6)]"
+                  >
                     <svg className="w-[11px] h-[11px]" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
                     </svg>
                     {WHATSAPP_DISPLAY}
-                  </span>
-                  <a
-                    href="mailto:support@skyexch.art"
-                    className="inline-flex items-center gap-[4px] hover:underline text-[rgba(0,0,0,0.6)]"
-                  >
-                    <svg className="w-[11px] h-[11px]" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                    </svg>
-                    support@skyexch.art
                   </a>
                 </div>
               </div>
