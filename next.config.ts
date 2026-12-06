@@ -10,11 +10,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "www.skyexch.biz",
+        hostname: "skyexch.ind.in",
       },
       {
         protocol: "https",
-        hostname: "fccbdc84-f5e3-4dd3-993c-6b30ae4349bc.snippet.anjcdn.org",
+        hostname: "www.skyexch.biz",
       },
     ],
   },

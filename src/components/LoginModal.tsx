@@ -62,11 +62,11 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
           />
           <div className="relative z-10 flex flex-col items-center">
             <Image
-              src="https://www.skyexch.biz/source/labels/skyexchange/desktop/images/logo.png"
+              src="https://skyexch.ind.in/wp-content/uploads/2025/06/Skyexch-logo-PNG.png"
               alt="SKYEXCH"
-              width={96}
-              height={96}
-              className="w-[96px] h-[96px] object-contain mb-3"
+              width={140}
+              height={70}
+              className="w-[140px] h-auto object-contain mb-3"
             />
             <div className="text-[#ffb80c] text-[18px] font-bold tracking-wider">
               SKYEXCH
