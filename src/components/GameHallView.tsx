@@ -1,16 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import {
   HERO_BANNER,
   ROW1_CARDS,
   ROW2_CARDS,
   GRID_CARDS,
-  FAQ_ITEMS,
   GameCardItem,
 } from "@/data/gameHallData";
 import { openWhatsApp } from "@/utils/whatsapp";
+import LandingSections from "./LandingSections";
 import Footer from "./Footer";
 
 interface GameHallViewProps {
@@ -18,8 +18,6 @@ interface GameHallViewProps {
 }
 
 export default function GameHallView({ onNavigate }: GameHallViewProps) {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
   const handleCardAction = (card: GameCardItem) => {
     openWhatsApp(`Hello, I want to play ${card.title} on Sky Exchange.`);
   };
@@ -46,11 +44,6 @@ export default function GameHallView({ onNavigate }: GameHallViewProps) {
             className="w-full h-auto object-cover block"
           />
         </a>
-
-        {/* Main H1 */}
-        <h1 className="text-[20px] sm:text-[26px] font-bold text-white text-center mb-[14px]">
-          Sky Exchange – India’s Online Betting ID Exchange Platform
-        </h1>
 
         {/* Row 1: 2-Column Wide Cards (Sports + Virtual Game) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[10px] mb-[10px]">
@@ -165,7 +158,7 @@ export default function GameHallView({ onNavigate }: GameHallViewProps) {
         </div>
 
         {/* Rows 3-5: 4-Column Grid (12 Cards) */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-[10px] mb-[28px]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-[10px]">
           {GRID_CARDS.map((card, idx) => (
             <div
               key={card.id}
@@ -193,78 +186,8 @@ export default function GameHallView({ onNavigate }: GameHallViewProps) {
           ))}
         </div>
 
-        {/* Platform Info & SEO Sections */}
-        <section className="max-w-[1100px] mx-auto space-y-[18px] text-[#dddddd] text-[14px] leading-[1.65] pb-[24px]">
-          <div className="bg-[#111111] border border-[#262626] rounded-[8px] p-[20px]">
-            <h2 className="text-[19px] font-bold text-[#ffc107] mb-[8px]">
-              Trusted Sports and Online Casino Betting ID
-            </h2>
-            <p className="m-0">
-              Sky Exchange is India’s premier online sports betting and live
-              casino exchange platform. Get your verified Skyexch ID instantly
-              and enjoy live Cricket, Soccer, Tennis, Virtual Cricket, E-Soccer,
-              Basketball, and 24/7 Live Casino tables with instant deposits and
-              withdrawals.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-[14px]">
-            <div className="bg-[#111111] border border-[#262626] rounded-[8px] p-[18px]">
-              <h3 className="text-[16px] font-bold text-[#ffc107] mb-[6px]">
-                Sports Betting & Live Exchange
-              </h3>
-              <p className="m-0 text-[13px] text-[#cccccc]">
-                Experience real-time Back and Lay markets on IPL, T20 World Cup,
-                International Cricket, Premier League Soccer, ATP/WTA Tennis,
-                and Virtual Sports with competitive odds and zero hassle.
-              </p>
-            </div>
-            <div className="bg-[#111111] border border-[#262626] rounded-[8px] p-[18px]">
-              <h3 className="text-[16px] font-bold text-[#ffc107] mb-[6px]">
-                Live Casino & Instant Payouts
-              </h3>
-              <p className="m-0 text-[13px] text-[#cccccc]">
-                Play Evolution, Ezugi, Spribe Aviator, Teen Patti, Andar Bahar,
-                7 Up Down, Roulette, and Blackjack with 24/7 WhatsApp support
-                and instant UPI/IMPS withdrawals.
-              </p>
-            </div>
-          </div>
-
-          {/* FAQ Accordion */}
-          <div className="bg-[#111111] border border-[#262626] rounded-[8px] p-[20px]">
-            <h2 className="text-[19px] font-bold text-[#ffc107] mb-[12px]">
-              Frequently Asked Questions
-            </h2>
-            <div className="space-y-[8px]">
-              {FAQ_ITEMS.map((item, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div
-                    key={item.q}
-                    className="border border-[#2b2b2b] rounded-[4px] bg-[#181818]"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full text-left px-[14px] py-[10px] font-bold text-[14px] text-white flex items-center justify-between cursor-pointer bg-transparent border-0"
-                    >
-                      <span>{item.q}</span>
-                      <span className="text-[#ffc107]">
-                        {isOpen ? "−" : "+"}
-                      </span>
-                    </button>
-                    {isOpen && (
-                      <div className="px-[14px] pb-[12px] text-[13px] text-[#cccccc]">
-                        {item.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        {/* All Exact Sections 2-20 from skyexch.ind.in */}
+        <LandingSections />
 
         {/* Footer */}
         <Footer onNavigate={onNavigate} />
