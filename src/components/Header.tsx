@@ -50,7 +50,7 @@ export default function Header({ onNavigate }: HeaderProps) {
           title="Sky Exchange"
         >
           <Image
-            src="/images/wp-content/uploads/2025/06/Skyexch-logo-PNG.png"
+            src="/images/wp-content/uploads/2025/06/Skyexch-logo-PNG.webp"
             alt="SKYEXCH Logo"
             width={160}
             height={80}

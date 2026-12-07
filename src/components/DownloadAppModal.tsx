@@ -39,7 +39,7 @@ export default function DownloadAppModal({
         {/* QR Code Body */}
         <div className="p-[24px] flex flex-col items-center justify-center">
           <Image
-            src="/images/assets/5.2.2-qrcode.By41tBRK.png"
+            src="/images/assets/5.2.2-qrcode.By41tBRK.webp"
             alt="QR Code"
             width={210}
             height={210}

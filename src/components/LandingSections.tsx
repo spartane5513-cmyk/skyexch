@@ -82,21 +82,21 @@ const FAQS = [
 const BLOG_POSTS = [
   {
     title: "How Sky Exchange Keeps Its Platform Simple and Accessible",
-    image: `${BASE}2026/12/492-300x175.jpg`,
+    image: `${BASE}2026/12/492-300x175.webp`,
     date: "December 5, 2026",
     excerpt:
       "Today’s digital environment is focused on convenience, accessibility, and simple online experiences. People increasingly depend on digital platforms to explore information, access different services, and",
   },
   {
     title: "How Sky Exchange Helps Users Get Started More Easily",
-    image: `${BASE}2026/12/493-300x175.jpg`,
+    image: `${BASE}2026/12/493-300x175.webp`,
     date: "December 2, 2026",
     excerpt:
       "Today’s digital world is all about convenience, accessibility and the delivery of a simple online experience. People are increasingly reliant on the digital world to",
   },
   {
     title: "How Sky Exchange Helps Users Find What They Need More Easily",
-    image: `${BASE}2026/11/491-300x175.jpg`,
+    image: `${BASE}2026/11/491-300x175.webp`,
     date: "November 28, 2026",
     excerpt:
       "Today’s world makes website accessibility and the organisation of information a key part of the digital experience. Users will generally prefer a platform where they",
@@ -133,22 +133,22 @@ export default function LandingSections() {
           </h2>
           <div className="space-y-[16px]">
             <IconListItem
-              icon={`${BASE}2025/05/icons8-one-64.png`}
+              icon={`${BASE}2025/05/icons8-one-64.webp`}
               title="Safe & Legal"
               text="Sky Exchange follows all compliance protocols for a secure and legal betting environment in India."
             />
             <IconListItem
-              icon={`${BASE}2025/05/icons8-2-64.png`}
+              icon={`${BASE}2025/05/icons8-2-64.webp`}
               title="Multi-Sport Coverage"
               text="From cricket and football to tennis and basketball, enjoy access to real-time markets and live odds."
             />
             <IconListItem
-              icon={`${BASE}2025/05/icons8-three-64.png`}
+              icon={`${BASE}2025/05/icons8-three-64.webp`}
               title="Live Casino & Real Money Games"
               text="Play classic casino games with live dealers including Teen Patti, Andar Bahar, Poker, and more."
             />
             <IconListItem
-              icon={`${BASE}2025/05/icons8-four-64.png`}
+              icon={`${BASE}2025/05/icons8-four-64.webp`}
               title="Instant Withdrawals"
               text="Fast payout system ensures your winnings are transferred directly to your account without delays."
             />
@@ -248,14 +248,14 @@ export default function LandingSections() {
             comfort of their homes.
           </p>
           <IconListItem
-            icon={`${BASE}2025/05/icons8-one-64.png`}
+            icon={`${BASE}2025/05/icons8-one-64.webp`}
             title="Popular Casino Games Available"
             text={
               "Teen Patti: India’s favorite card game is now live 24/7.\nAndar Bahar: Bet and win instantly with real dealers.\nLive Poker: Bluff, bet, and win in interactive poker rooms.\nRoulette & Blackjack: Classic games with high win potential."
             }
           />
           <IconListItem
-            icon={`${BASE}2025/05/icons8-2-64.png`}
+            icon={`${BASE}2025/05/icons8-2-64.webp`}
             title="Features of Sky Exchange Live Casino"
             text={
               "Real-Time Streaming: HD video and smooth streaming for uninterrupted gameplay.\nFair Play Guaranteed: Certified RNGs and real dealers ensure honest results.\nEasy Interface: User-friendly design for players of all experience levels."
@@ -298,10 +298,10 @@ export default function LandingSections() {
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[16px]">
           {[
-            { icon: `${BASE}2025/05/icons8-cards-100-1.png`, title: "Teen Patti", desc: "India’s favorite card game is now live 24/7." },
-            { icon: `${BASE}2025/05/icons8-baccarat-100.png`, title: "Andar Bahar", desc: "Bet and win instantly with real dealers." },
-            { icon: `${BASE}2025/05/icons8-blackjack-100.png`, title: "Live Poker", desc: "Bluff, bet, and win in interactive poker rooms" },
-            { icon: `${BASE}2025/05/icons8-roulette-100-1.png`, title: "Roulette & Blackjack", desc: "Classic games with high win potential" },
+            { icon: `${BASE}2025/05/icons8-cards-100-1.webp`, title: "Teen Patti", desc: "India’s favorite card game is now live 24/7." },
+            { icon: `${BASE}2025/05/icons8-baccarat-100.webp`, title: "Andar Bahar", desc: "Bet and win instantly with real dealers." },
+            { icon: `${BASE}2025/05/icons8-blackjack-100.webp`, title: "Live Poker", desc: "Bluff, bet, and win in interactive poker rooms" },
+            { icon: `${BASE}2025/05/icons8-roulette-100-1.webp`, title: "Roulette & Blackjack", desc: "Classic games with high win potential" },
           ].map((c) => (
             <div key={c.title} className="bg-[#111111] border border-[#262626] rounded-[6px] p-[16px] flex flex-col items-center">
               <Image src={c.icon} alt="" width={48} height={48} className="mb-[10px]" />
@@ -316,9 +316,9 @@ export default function LandingSections() {
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[16px]">
           {[
-            { icon: `${BASE}2025/05/icons8-live-100-3.png`, title: "Real-Time Streaming", desc: "HD video and smooth streaming for uninterrupted gameplay." },
-            { icon: `${BASE}2025/05/icons8-bolt-100.png`, title: "Fair Play Guaranteed", desc: "Certified RNGs and real dealers ensure honest results." },
-            { icon: `${BASE}2025/05/icons8-dragon-100.png`, title: "Easy Interface", desc: "User-friendly design for players of all experience levels." },
+            { icon: `${BASE}2025/05/icons8-live-100-3.webp`, title: "Real-Time Streaming", desc: "HD video and smooth streaming for uninterrupted gameplay." },
+            { icon: `${BASE}2025/05/icons8-bolt-100.webp`, title: "Fair Play Guaranteed", desc: "Certified RNGs and real dealers ensure honest results." },
+            { icon: `${BASE}2025/05/icons8-dragon-100.webp`, title: "Easy Interface", desc: "User-friendly design for players of all experience levels." },
           ].map((c) => (
             <div key={c.title} className="bg-[#111111] border border-[#262626] rounded-[6px] p-[18px] flex flex-col items-center">
               <Image src={c.icon} alt="" width={70} height={70} className="mb-[10px]" />
@@ -353,9 +353,9 @@ export default function LandingSections() {
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[16px]">
           {[
-            { icon: `${BASE}2025/05/icons8-bat-100.png`, title: "Cricket Betting", desc: "Bet on IPL, ICC, BBL, and other major leagues." },
-            { icon: `${BASE}2025/05/icons8-football-100.png`, title: "Football Betting", desc: "Place bets on EPL, La Liga, World Cup, and more" },
-            { icon: `${BASE}2025/05/icons8-tennis-100-1.png`, title: "Tennis Betting", desc: "Wager on Grand Slams, ATP, WTA matches." },
+            { icon: `${BASE}2025/05/icons8-bat-100.webp`, title: "Cricket Betting", desc: "Bet on IPL, ICC, BBL, and other major leagues." },
+            { icon: `${BASE}2025/05/icons8-football-100.webp`, title: "Football Betting", desc: "Place bets on EPL, La Liga, World Cup, and more" },
+            { icon: `${BASE}2025/05/icons8-tennis-100-1.webp`, title: "Tennis Betting", desc: "Wager on Grand Slams, ATP, WTA matches." },
             { icon: `${BASE}2025/05/horse-racing-1.gif`, title: "Horse Racing & More", desc: "Includes kabaddi, basketball, and niche sports.", gif: true },
           ].map((c) => (
             <div key={c.title} className="bg-[#111111] border border-[#262626] rounded-[6px] p-[16px] flex flex-col items-center">
@@ -372,8 +372,8 @@ export default function LandingSections() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[16px]">
           {[
             { icon: `${BASE}2025/05/b5233b64-62a2-4179-bd3b-e90f571e02ae.webp`, title: "In-Play Betting", desc: "Place bets as the action unfolds live." },
-            { icon: `${BASE}2025/05/icons8-bolt-100.png`, title: "Instant Updates", desc: "Real-time statistics and scores." },
-            { icon: `${BASE}2025/05/icons8-secure-100.png`, title: "Secure Transactions", desc: "Every bet and transaction is safe and encrypted." },
+            { icon: `${BASE}2025/05/icons8-bolt-100.webp`, title: "Instant Updates", desc: "Real-time statistics and scores." },
+            { icon: `${BASE}2025/05/icons8-secure-100.webp`, title: "Secure Transactions", desc: "Every bet and transaction is safe and encrypted." },
           ].map((c) => (
             <div key={c.title} className="bg-[#111111] border border-[#262626] rounded-[6px] p-[18px] flex flex-col items-center">
               <Image src={c.icon} alt="" width={70} height={70} className="mb-[10px] object-contain" />
@@ -407,12 +407,12 @@ export default function LandingSections() {
             Step-by-Step Registration Guide
           </h3>
           <div className="space-y-[12px]">
-            <IconListItem icon={`${BASE}2025/05/icons8-one-64.png`} title="Visit the Sky Exchange Website or App" text="Start by opening the official Sky Exchange website or downloading the app. Make sure you're on the authentic platform to avoid scams." />
-            <IconListItem icon={`${BASE}2025/05/icons8-2-64.png`} title="Click on ‘Register’" text="You’ll find the Register or Sign Up button at the top right of the homepage. Click it to begin the process." />
-            <IconListItem icon={`${BASE}2025/05/icons8-three-64.png`} title="Enter Basic Details" text="Fill in your full name, mobile number, email address, and date of birth. This information helps verify your identity and protects your account." />
-            <IconListItem icon={`${BASE}2025/05/icons8-four-64.png`} title="Choose Username & Password" text="Select a secure and unique username. Create a strong password containing letters, numbers, and special characters" />
-            <IconListItem icon={`${BASE}2025/05/icons8-5-64.png`} title="Agree to Terms" text="Tick the box confirming that you accept Sky Exchange’s terms, privacy policy, and are of legal age to use the platform." />
-            <IconListItem icon={`${BASE}2025/05/icons8-6-100-4.png`} title="Verify via OTP" text="An OTP will be sent to your mobile or email. Enter it to complete your registration" />
+            <IconListItem icon={`${BASE}2025/05/icons8-one-64.webp`} title="Visit the Sky Exchange Website or App" text="Start by opening the official Sky Exchange website or downloading the app. Make sure you're on the authentic platform to avoid scams." />
+            <IconListItem icon={`${BASE}2025/05/icons8-2-64.webp`} title="Click on ‘Register’" text="You’ll find the Register or Sign Up button at the top right of the homepage. Click it to begin the process." />
+            <IconListItem icon={`${BASE}2025/05/icons8-three-64.webp`} title="Enter Basic Details" text="Fill in your full name, mobile number, email address, and date of birth. This information helps verify your identity and protects your account." />
+            <IconListItem icon={`${BASE}2025/05/icons8-four-64.webp`} title="Choose Username & Password" text="Select a secure and unique username. Create a strong password containing letters, numbers, and special characters" />
+            <IconListItem icon={`${BASE}2025/05/icons8-5-64.webp`} title="Agree to Terms" text="Tick the box confirming that you accept Sky Exchange’s terms, privacy policy, and are of legal age to use the platform." />
+            <IconListItem icon={`${BASE}2025/05/icons8-6-100-4.webp`} title="Verify via OTP" text="An OTP will be sent to your mobile or email. Enter it to complete your registration" />
           </div>
           <p className="text-[14px] text-[#dddddd]">
             Once your registration is verified, you can log in, deposit money,
@@ -443,12 +443,12 @@ export default function LandingSections() {
             and account remain protected at all times.
           </p>
           <IconListItem
-            icon={`${BASE}2025/05/icons8-one-64.png`}
+            icon={`${BASE}2025/05/icons8-one-64.webp`}
             title="Login Methods Available"
             text={"Username & Password: Standard Sky Exchange login using your registered credentials.\nOTP Verification: Login via mobile OTP for added security.\nApp-Based Login: Direct login through the Sky Exchange mobile app."}
           />
           <IconListItem
-            icon={`${BASE}2025/05/icons8-2-64.png`}
+            icon={`${BASE}2025/05/icons8-2-64.webp`}
             title="Login Support & Recovery"
             text={"Forgot password? Easily reset via your registered mobile number.\nLocked out? Reach out to 24/7 support via chat, WhatsApp, or phone."}
           />
@@ -477,12 +477,12 @@ export default function LandingSections() {
             Step-by-Step Guide
           </h3>
           <div className="space-y-[12px]">
-            <IconListItem icon={`${BASE}2025/05/icons8-one-64.png`} title="Log in to Your Account" text="Use your registered credentials or OTP to access your account." />
-            <IconListItem icon={`${BASE}2025/05/icons8-2-64.png`} title="Choose a Market" text="Navigate to the Sports or Casino tab. Select your preferred game — cricket, football, Teen Patti, etc." />
-            <IconListItem icon={`${BASE}2025/05/icons8-three-64.png`} title="Analyze Odds" text="Check the live odds available for your chosen event. Sky Exchange offers both back and lay options in sports betting." />
-            <IconListItem icon={`${BASE}2025/05/icons8-four-64.png`} title="Enter Stake Amount" text="Decide how much you want to bet. Make sure it fits within your budget." />
-            <IconListItem icon={`${BASE}2025/05/icons8-5-64.png`} title="Confirm Your Bet" text="Click on the odds and confirm your bet in the pop-up window. Once confirmed, your bet is placed!" />
-            <IconListItem icon={`${BASE}2025/05/icons8-6-100-4.png`} title="Tips for Smart Betting" text={"Always check team/player stats before betting.\nUse live betting options for better predictions.\nSet limits to maintain responsible gaming habits."} />
+            <IconListItem icon={`${BASE}2025/05/icons8-one-64.webp`} title="Log in to Your Account" text="Use your registered credentials or OTP to access your account." />
+            <IconListItem icon={`${BASE}2025/05/icons8-2-64.webp`} title="Choose a Market" text="Navigate to the Sports or Casino tab. Select your preferred game — cricket, football, Teen Patti, etc." />
+            <IconListItem icon={`${BASE}2025/05/icons8-three-64.webp`} title="Analyze Odds" text="Check the live odds available for your chosen event. Sky Exchange offers both back and lay options in sports betting." />
+            <IconListItem icon={`${BASE}2025/05/icons8-four-64.webp`} title="Enter Stake Amount" text="Decide how much you want to bet. Make sure it fits within your budget." />
+            <IconListItem icon={`${BASE}2025/05/icons8-5-64.webp`} title="Confirm Your Bet" text="Click on the odds and confirm your bet in the pop-up window. Once confirmed, your bet is placed!" />
+            <IconListItem icon={`${BASE}2025/05/icons8-6-100-4.webp`} title="Tips for Smart Betting" text={"Always check team/player stats before betting.\nUse live betting options for better predictions.\nSet limits to maintain responsible gaming habits."} />
           </div>
           <p className="text-[14px] text-[#dddddd]">
             Sky Exchange offers a smooth and interactive platform, making
@@ -513,9 +513,9 @@ export default function LandingSections() {
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[16px]">
           {[
-            { icon: `${BASE}2025/05/icons8-bat-100.png`, title: "Welcome Bonus", desc: "New users get a bonus when they make their first deposit. This bonus can be used across sports or casino sections." },
-            { icon: `${BASE}2025/05/icons8-football-100.png`, title: "Deposit Match Offers", desc: "Get up to 100% extra on select deposits. For example, deposit ₹1,000 and get ₹1,000 as bonus cash." },
-            { icon: `${BASE}2025/05/icons8-tennis-100-1.png`, title: "Cashback Promotions", desc: "Receive weekly cashback on net losses, helping reduce your risk." },
+            { icon: `${BASE}2025/05/icons8-bat-100.webp`, title: "Welcome Bonus", desc: "New users get a bonus when they make their first deposit. This bonus can be used across sports or casino sections." },
+            { icon: `${BASE}2025/05/icons8-football-100.webp`, title: "Deposit Match Offers", desc: "Get up to 100% extra on select deposits. For example, deposit ₹1,000 and get ₹1,000 as bonus cash." },
+            { icon: `${BASE}2025/05/icons8-tennis-100-1.webp`, title: "Cashback Promotions", desc: "Receive weekly cashback on net losses, helping reduce your risk." },
             { icon: `${BASE}2025/05/horse-racing-1.gif`, title: "Referral Rewards", desc: "Refer friends and earn commission or bonus every time they place bets", gif: true },
           ].map((c) => (
             <div key={c.title} className="bg-[#111111] border border-[#262626] rounded-[6px] p-[16px] flex flex-col items-center">
@@ -561,10 +561,10 @@ export default function LandingSections() {
             How to Get a Sky Exchange ID
           </h3>
           <div className="space-y-[12px]">
-            <IconListItem icon={`${BASE}2025/05/icons8-one-64.png`} title="Contact Official Agent or Support" text="Use WhatsApp or Live Chat to request an ID. Make sure you're speaking to an official representative." />
-            <IconListItem icon={`${BASE}2025/05/icons8-2-64.png`} title="Provide Basic Information" text="You may need to share your name, mobile number, and preferred username." />
-            <IconListItem icon={`${BASE}2025/05/icons8-three-64.png`} title="Verify Identity" text="For added security, some users may be asked for basic KYC verification (optional depending on the method)." />
-            <IconListItem icon={`${BASE}2025/05/icons8-four-64.png`} title="Receive ID & Start Betting" text="Once verified, your betting ID will be activated, and you can start using it to place bets." />
+            <IconListItem icon={`${BASE}2025/05/icons8-one-64.webp`} title="Contact Official Agent or Support" text="Use WhatsApp or Live Chat to request an ID. Make sure you're speaking to an official representative." />
+            <IconListItem icon={`${BASE}2025/05/icons8-2-64.webp`} title="Provide Basic Information" text="You may need to share your name, mobile number, and preferred username." />
+            <IconListItem icon={`${BASE}2025/05/icons8-three-64.webp`} title="Verify Identity" text="For added security, some users may be asked for basic KYC verification (optional depending on the method)." />
+            <IconListItem icon={`${BASE}2025/05/icons8-four-64.webp`} title="Receive ID & Start Betting" text="Once verified, your betting ID will be activated, and you can start using it to place bets." />
           </div>
           <h3 className="text-[16px] font-bold text-[#ffc107] pt-[4px]">
             Why You Need a Sky Exchange ID
@@ -618,9 +618,9 @@ export default function LandingSections() {
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
             {[
-              { icon: `${BASE}2025/05/icons8-dragon-100.png`, title: "User-Friendly Interface", desc: "The app has an intuitive layout that makes it easy to explore betting markets, check odds, and place bets with just a few taps." },
-              { icon: `${BASE}2025/05/icons8-live-100-3.png`, title: "Real-Time Updates", desc: "Get instant score updates, betting odds, and result notifications. Never miss a moment of the action with Sky Exchange’s live tracking features." },
-              { icon: `${BASE}2025/05/icons8-bolt-100.png`, title: "Secure Login & Fast Transactions", desc: "Enjoy one-tap login, secure password options, and fingerprint unlock for faster access. Plus, the app supports quick deposits and withdrawals through UPI, bank transfer, and wallets." },
+              { icon: `${BASE}2025/05/icons8-dragon-100.webp`, title: "User-Friendly Interface", desc: "The app has an intuitive layout that makes it easy to explore betting markets, check odds, and place bets with just a few taps." },
+              { icon: `${BASE}2025/05/icons8-live-100-3.webp`, title: "Real-Time Updates", desc: "Get instant score updates, betting odds, and result notifications. Never miss a moment of the action with Sky Exchange’s live tracking features." },
+              { icon: `${BASE}2025/05/icons8-bolt-100.webp`, title: "Secure Login & Fast Transactions", desc: "Enjoy one-tap login, secure password options, and fingerprint unlock for faster access. Plus, the app supports quick deposits and withdrawals through UPI, bank transfer, and wallets." },
               { icon: `${BASE}2025/05/horse-racing-1.gif`, title: "Access to Casino & Sports", desc: "Use one app to switch between sports betting, live casino, slot games, and virtual games without any delay.", gif: true },
             ].map((c) => (
               <div key={c.title} className="bg-[#111111] border border-[#262626] rounded-[6px] p-[18px] flex flex-col items-center">
@@ -668,11 +668,11 @@ export default function LandingSections() {
             Payment Options on Sky Exchange
           </h3>
           <div className="space-y-[12px]">
-            <IconListItem icon={`${BASE}2025/05/icons8-bhim-upi-100.png`} title="UPI (Google Pay, PhonePe, Paytm)" text="Fast and widely used across India. Complete your payments directly through UPI apps linked to your bank account." />
-            <IconListItem icon={`${BASE}2025/05/icons8-bank-transfer-100.png`} title="Net Banking" text="Use your internet banking credentials for direct deposits and withdrawals." />
-            <IconListItem icon={`${BASE}2025/05/icons8-credit-card-100.png`} title="Credit/Debit Cards" text="Visa and MasterCard options are available for secure funding of your betting wallet." />
-            <IconListItem icon={`${BASE}2025/05/icons8-tron-100.png`} title="Wallets and Crypto (Optional)" text="For tech-savvy users, wallet payments and selected cryptocurrencies may be accepted depending on the agent." />
-            <IconListItem icon={`${BASE}2025/05/icons8-tron-100-1.png`} title="Instant Bank Transfers" text="Withdraw your winnings instantly into your verified Indian bank account with real-time processing." />
+            <IconListItem icon={`${BASE}2025/05/icons8-bhim-upi-100.webp`} title="UPI (Google Pay, PhonePe, Paytm)" text="Fast and widely used across India. Complete your payments directly through UPI apps linked to your bank account." />
+            <IconListItem icon={`${BASE}2025/05/icons8-bank-transfer-100.webp`} title="Net Banking" text="Use your internet banking credentials for direct deposits and withdrawals." />
+            <IconListItem icon={`${BASE}2025/05/icons8-credit-card-100.webp`} title="Credit/Debit Cards" text="Visa and MasterCard options are available for secure funding of your betting wallet." />
+            <IconListItem icon={`${BASE}2025/05/icons8-tron-100.webp`} title="Wallets and Crypto (Optional)" text="For tech-savvy users, wallet payments and selected cryptocurrencies may be accepted depending on the agent." />
+            <IconListItem icon={`${BASE}2025/05/icons8-tron-100-1.webp`} title="Instant Bank Transfers" text="Withdraw your winnings instantly into your verified Indian bank account with real-time processing." />
           </div>
           <h3 className="text-[16px] font-bold text-[#ffc107] pt-[4px]">
             Security You Can Trust

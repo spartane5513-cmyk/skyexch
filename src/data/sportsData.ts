@@ -29,7 +29,7 @@ export const SPORT_META: Record<
     eventType: "4",
     label: "Cricket",
     liveCount: 8,
-    bannerUrl: "/images/source/labels/skyexchange/desktop/images/highlight/highlight-cricket.jpg",
+    bannerUrl: "/images/source/labels/skyexchange/desktop/images/highlight/highlight-cricket.webp",
     leagues: [
       "CSA Provincial One-Day Challenge",
       "ICC Men's T20 World Cup",
@@ -44,7 +44,7 @@ export const SPORT_META: Record<
     eventType: "1",
     label: "Soccer",
     liveCount: 28,
-    bannerUrl: "/images/source/labels/skyexchange/desktop/images/highlight/highlight-soccer.jpg",
+    bannerUrl: "/images/source/labels/skyexchange/desktop/images/highlight/highlight-soccer.webp",
     leagues: [
       "English Premier League",
       "Spanish La Liga",
@@ -59,7 +59,7 @@ export const SPORT_META: Record<
     eventType: "2",
     label: "Tennis",
     liveCount: 2,
-    bannerUrl: "/images/source/labels/skyexchange/desktop/images/highlight/highlight-tennis.jpg",
+    bannerUrl: "/images/source/labels/skyexchange/desktop/images/highlight/highlight-tennis.webp",
     leagues: [
       "ATP Challenger Tour",
       "WTA Tour",

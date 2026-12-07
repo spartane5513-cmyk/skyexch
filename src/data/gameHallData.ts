@@ -18,7 +18,7 @@ export const ROW1_CARDS: GameCardItem[] = [
   {
     id: "sports",
     title: "Sports",
-    image: "/images/wp-content/uploads/2026/11/1.jpg",
+    image: "/images/wp-content/uploads/2026/11/1.webp",
     alt: "Sports action",
     showPlayNow: true,
     isSports: true,
@@ -28,7 +28,7 @@ export const ROW1_CARDS: GameCardItem[] = [
   {
     id: "virtual-game",
     title: "Virtual Game",
-    image: "/images/wp-content/uploads/2026/11/2.jpg",
+    image: "/images/wp-content/uploads/2026/11/2.webp",
     alt: "Virtual Game",
     showPlayNow: false,
     width: 730,
@@ -40,7 +40,7 @@ export const ROW2_CARDS: GameCardItem[] = [
   {
     id: "evo",
     title: "EVO",
-    image: "/images/wp-content/uploads/2026/11/1-1.jpg",
+    image: "/images/wp-content/uploads/2026/11/1-1.webp",
     alt: "Evolution",
     showPlayNow: true,
     width: 360,
@@ -49,7 +49,7 @@ export const ROW2_CARDS: GameCardItem[] = [
   {
     id: "ezugi",
     title: "EZUGI",
-    image: "/images/wp-content/uploads/2026/11/2-1.jpg",
+    image: "/images/wp-content/uploads/2026/11/2-1.webp",
     alt: "Ezugi",
     showPlayNow: true,
     width: 360,
@@ -58,7 +58,7 @@ export const ROW2_CARDS: GameCardItem[] = [
   {
     id: "slots",
     title: "SLOTS",
-    image: "/images/wp-content/uploads/2026/11/3.jpg",
+    image: "/images/wp-content/uploads/2026/11/3.webp",
     alt: "Royal Gaming",
     showPlayNow: true,
     width: 730,
@@ -67,18 +67,18 @@ export const ROW2_CARDS: GameCardItem[] = [
 ];
 
 export const GRID_CARDS: GameCardItem[] = [
-  { id: "live-casino", title: "Live Casino", image: "/images/wp-content/uploads/2026/11/3-1.jpg", alt: "Live Casino", showPlayNow: true, width: 360, height: 280 },
-  { id: "spribe", title: "Spribe", image: "/images/wp-content/uploads/2026/11/4.jpg", alt: "Spribe", showPlayNow: true, width: 360, height: 280 },
-  { id: "blackjack", title: "Blackjack", image: "/images/wp-content/uploads/2026/11/5.jpg", alt: "Blackjack", showPlayNow: true, width: 360, height: 280 },
-  { id: "7-up-down", title: "7 Up Down", image: "/images/wp-content/uploads/2026/11/6.jpg", alt: "7 Up Down", showPlayNow: true, width: 360, height: 280 },
-  { id: "andar-bahar", title: "Andar Bahar", image: "/images/wp-content/uploads/2026/11/7.jpg", alt: "Andar Bahar", showPlayNow: true, width: 360, height: 280 },
-  { id: "supernowa", title: "Supernowa", image: "/images/wp-content/uploads/2026/11/8.jpg", alt: "Supernowa", showPlayNow: true, width: 360, height: 280 },
-  { id: "7mojos", title: "7mojos", image: "/images/wp-content/uploads/2026/11/9.jpg", alt: "7mojos", showPlayNow: true, width: 360, height: 280 },
-  { id: "horsebook", title: "HORSEBOOK", image: "/images/wp-content/uploads/2026/11/10.jpg", alt: "HORSEBOOK", showPlayNow: true, width: 360, height: 280 },
-  { id: "mine-sweeper", title: "Mine Sweeper", image: "/images/wp-content/uploads/2026/11/11.jpg", alt: "Mine Sweeper", showPlayNow: true, width: 360, height: 280 },
-  { id: "teen-patti-ind", title: "Teen Patti IND", image: "/images/wp-content/uploads/2026/11/12.jpg", alt: "Teen Patti IND", showPlayNow: true, width: 360, height: 280 },
-  { id: "3patti", title: "3Patti", image: "/images/wp-content/uploads/2026/11/13.jpg", alt: "3Patti", showPlayNow: true, width: 360, height: 280 },
-  { id: "7-down", title: "7 Down", image: "/images/wp-content/uploads/2026/11/14.jpg", alt: "7 Down", showPlayNow: true, width: 360, height: 280 },
+  { id: "live-casino", title: "Live Casino", image: "/images/wp-content/uploads/2026/11/3-1.webp", alt: "Live Casino", showPlayNow: true, width: 360, height: 280 },
+  { id: "spribe", title: "Spribe", image: "/images/wp-content/uploads/2026/11/4.webp", alt: "Spribe", showPlayNow: true, width: 360, height: 280 },
+  { id: "blackjack", title: "Blackjack", image: "/images/wp-content/uploads/2026/11/5.webp", alt: "Blackjack", showPlayNow: true, width: 360, height: 280 },
+  { id: "7-up-down", title: "7 Up Down", image: "/images/wp-content/uploads/2026/11/6.webp", alt: "7 Up Down", showPlayNow: true, width: 360, height: 280 },
+  { id: "andar-bahar", title: "Andar Bahar", image: "/images/wp-content/uploads/2026/11/7.webp", alt: "Andar Bahar", showPlayNow: true, width: 360, height: 280 },
+  { id: "supernowa", title: "Supernowa", image: "/images/wp-content/uploads/2026/11/8.webp", alt: "Supernowa", showPlayNow: true, width: 360, height: 280 },
+  { id: "7mojos", title: "7mojos", image: "/images/wp-content/uploads/2026/11/9.webp", alt: "7mojos", showPlayNow: true, width: 360, height: 280 },
+  { id: "horsebook", title: "HORSEBOOK", image: "/images/wp-content/uploads/2026/11/10.webp", alt: "HORSEBOOK", showPlayNow: true, width: 360, height: 280 },
+  { id: "mine-sweeper", title: "Mine Sweeper", image: "/images/wp-content/uploads/2026/11/11.webp", alt: "Mine Sweeper", showPlayNow: true, width: 360, height: 280 },
+  { id: "teen-patti-ind", title: "Teen Patti IND", image: "/images/wp-content/uploads/2026/11/12.webp", alt: "Teen Patti IND", showPlayNow: true, width: 360, height: 280 },
+  { id: "3patti", title: "3Patti", image: "/images/wp-content/uploads/2026/11/13.webp", alt: "3Patti", showPlayNow: true, width: 360, height: 280 },
+  { id: "7-down", title: "7 Down", image: "/images/wp-content/uploads/2026/11/14.webp", alt: "7 Down", showPlayNow: true, width: 360, height: 280 },
 ];
 
 export const FAQ_ITEMS = [

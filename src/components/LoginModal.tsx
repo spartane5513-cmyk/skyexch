@@ -57,12 +57,12 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
             className="absolute inset-0 opacity-20 bg-cover bg-center grayscale"
             style={{
               backgroundImage:
-                "url('/images/source/share/mobile/images/gamehall/banner_sports.png')",
+                "url('/images/source/share/mobile/images/gamehall/banner_sports.webp')",
             }}
           />
           <div className="relative z-10 flex flex-col items-center">
             <Image
-              src="/images/wp-content/uploads/2025/06/Skyexch-logo-PNG.png"
+              src="/images/wp-content/uploads/2025/06/Skyexch-logo-PNG.webp"
               alt="SKYEXCH"
               width={140}
               height={70}
