@@ -1,13 +1,21 @@
 import type { MetadataRoute } from "next";
+import { SITE_PAGES } from "@/data/pagesData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date("2026-12-07");
+
   return [
     {
       url: "https://skyexchnew1.com/",
-      lastModified: new Date("2026-12-07"),
+      lastModified,
       changeFrequency: "daily",
       priority: 1,
     },
+    ...SITE_PAGES.map((p) => ({
+      url: `https://skyexchnew1.com/${p.slug}/`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
   ];
 }
-
