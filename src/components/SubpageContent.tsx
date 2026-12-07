@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import { SitePageData, BLOG_POSTS_LIST } from "@/data/pagesData";
+import { SitePageData } from "@/data/pagesData";
+import { ALL_BLOG_POSTS, FullBlogPost } from "@/data/blogPostsData";
 import { buildLoginWhatsAppMessage, openWhatsApp } from "@/utils/whatsapp";
 
 function renderMarkdownBlocks(content: string) {
@@ -94,7 +95,15 @@ function renderMarkdownBlocks(content: string) {
   return blocks;
 }
 
-export default function SubpageContent({ page }: { page: SitePageData }) {
+const POSTS_PER_PAGE = 12;
+
+export default function SubpageContent({
+  page,
+  blogPost,
+}: {
+  page?: SitePageData;
+  blogPost?: FullBlogPost;
+}) {
   const [loginUser, setLoginUser] = useState("");
   const [loginPass, setLoginPass] = useState("");
 
@@ -103,19 +112,53 @@ export default function SubpageContent({ page }: { page: SitePageData }) {
   const [regUser, setRegUser] = useState("");
   const [regPass, setRegPass] = useState("");
 
-  const isLoginPage = page.slug === "skyexchange-login";
-  const isRegisterPage = page.slug === "skyexchange-register";
-  const isBlogPage = page.slug === "blog";
+  const [blogSearch, setBlogSearch] = useState("");
+  const [blogPage, setBlogPage] = useState(1);
+
+  const activeItem = page || blogPost;
+  const isLoginPage = page?.slug === "skyexchange-login";
+  const isRegisterPage = page?.slug === "skyexchange-register";
+  const isBlogIndex = page?.slug === "blog";
+
+  const filteredPosts = useMemo(() => {
+    const q = blogSearch.trim().toLowerCase();
+    if (!q) return ALL_BLOG_POSTS;
+    return ALL_BLOG_POSTS.filter(
+      (p) =>
+        p.title.toLowerCase().includes(q) ||
+        p.excerpt.toLowerCase().includes(q)
+    );
+  }, [blogSearch]);
+
+  const totalBlogPages = Math.max(
+    1,
+    Math.ceil(filteredPosts.length / POSTS_PER_PAGE)
+  );
+  const safePage = Math.min(blogPage, totalBlogPages);
+  const visiblePosts = filteredPosts.slice(
+    (safePage - 1) * POSTS_PER_PAGE,
+    safePage * POSTS_PER_PAGE
+  );
+
+  if (!activeItem) return null;
 
   return (
     <div className="w-full max-w-[1140px] mx-auto px-[12px] sm:px-[20px] py-[28px]">
       {/* Breadcrumb */}
-      <div className="text-[12px] text-[#aaaaaa] mb-[16px] flex items-center gap-[6px]">
+      <div className="text-[12px] text-[#aaaaaa] mb-[16px] flex flex-wrap items-center gap-[6px]">
         <Link href="/" className="text-[#ffc107] hover:underline">
           Home
         </Link>
+        {blogPost && (
+          <>
+            <span>/</span>
+            <Link href="/blog" className="text-[#ffc107] hover:underline">
+              Blog
+            </Link>
+          </>
+        )}
         <span>/</span>
-        <span className="text-white">{page.title}</span>
+        <span className="text-white">{activeItem.title}</span>
       </div>
 
       {/* Login Form Card on /skyexchange-login */}
@@ -247,14 +290,33 @@ export default function SubpageContent({ page }: { page: SitePageData }) {
         </div>
       )}
 
-      {/* Blog Grid on /blog */}
-      {isBlogPage && (
+      {/* All 101 Blog Posts on /blog */}
+      {isBlogIndex && (
         <div className="mb-[32px]">
-          <h1 className="text-[26px] sm:text-[32px] font-bold text-white mb-[18px]">
-            Sky Exchange Blog
-          </h1>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[12px] mb-[18px]">
+            <div>
+              <h1 className="text-[26px] sm:text-[32px] font-bold text-white m-0">
+                Sky Exchange Blog
+              </h1>
+              <p className="text-[13px] text-[#aaaaaa] mt-[4px] mb-0">
+                Showing {filteredPosts.length} articles
+              </p>
+            </div>
+            <input
+              type="text"
+              value={blogSearch}
+              onChange={(e) => {
+                setBlogSearch(e.target.value);
+                setBlogPage(1);
+              }}
+              placeholder="Search blog posts..."
+              aria-label="Search blog posts"
+              className="w-full sm:w-[260px] h-[36px] px-[12px] rounded-[4px] bg-white text-[#1e1e1e] text-[13px] outline-none"
+            />
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-[18px]">
-            {BLOG_POSTS_LIST.map((post) => (
+            {visiblePosts.map((post) => (
               <article
                 key={post.slug}
                 className="bg-[#111111] border border-[#262626] rounded-[6px] p-[18px] flex flex-col"
@@ -267,41 +329,91 @@ export default function SubpageContent({ page }: { page: SitePageData }) {
                   })}
                 </div>
                 <h2 className="text-[16px] font-bold text-white mb-[8px]">
-                  {post.title}
+                  <Link
+                    href={`/${post.slug}`}
+                    className="text-white hover:text-[#ffc107] no-underline"
+                  >
+                    {post.title}
+                  </Link>
                 </h2>
                 <p className="text-[13px] text-[#cccccc] flex-1 mb-[12px] leading-[1.6]">
                   {post.excerpt}
                 </p>
-                <button
-                  type="button"
-                  onClick={() =>
-                    openWhatsApp(
-                      `Hello, I read "${post.title}" and want a Sky Exchange ID.`
-                    )
-                  }
-                  className="text-[#ffc107] font-bold text-[13px] hover:underline bg-transparent border-0 p-0 text-left cursor-pointer"
+                <Link
+                  href={`/${post.slug}`}
+                  className="text-[#ffc107] font-bold text-[13px] hover:underline no-underline"
                 >
                   Read More »
-                </button>
+                </Link>
               </article>
             ))}
           </div>
+
+          {totalBlogPages > 1 && (
+            <div className="flex flex-wrap items-center justify-center gap-[8px] mt-[24px]">
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => setBlogPage((p) => Math.max(1, p - 1))}
+                className="px-[12px] py-[6px] rounded bg-[#181818] border border-[#333333] text-white text-[12px] disabled:opacity-40 cursor-pointer"
+              >
+                Prev
+              </button>
+              <span className="text-[13px] text-[#cccccc] px-[8px]">
+                Page {safePage} of {totalBlogPages}
+              </span>
+              <button
+                type="button"
+                disabled={safePage >= totalBlogPages}
+                onClick={() =>
+                  setBlogPage((p) => Math.min(totalBlogPages, p + 1))
+                }
+                className="px-[12px] py-[6px] rounded bg-[#181818] border border-[#333333] text-white text-[12px] disabled:opacity-40 cursor-pointer"
+              >
+                Next
+              </button>
+            </div>
+          )}
         </div>
       )}
 
-      {/* Main Page Content */}
+      {/* Main Page / Blog Article Content */}
       <article className="bg-[#111111] border border-[#262626] rounded-[8px] p-[20px] sm:p-[28px]">
-        {!isLoginPage && !isRegisterPage && !isBlogPage && !page.content.trim().startsWith("# ") && (
-          <h1 className="text-[24px] sm:text-[30px] font-bold text-white mb-[14px]">
-            {page.title}
-          </h1>
+        {blogPost && (
+          <div className="text-[12px] text-[#ffc107] mb-[6px]">
+            Published{" "}
+            {new Date(blogPost.date).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </div>
         )}
-        <div>{renderMarkdownBlocks(page.content)}</div>
+
+        {!isLoginPage &&
+          !isRegisterPage &&
+          !isBlogIndex &&
+          !activeItem.content.trim().startsWith("# ") && (
+            <h1 className="text-[24px] sm:text-[30px] font-bold text-white mb-[14px]">
+              {activeItem.title}
+            </h1>
+          )}
+
+        <div>{renderMarkdownBlocks(activeItem.content)}</div>
 
         <div className="mt-[24px] pt-[18px] border-t border-[#262626] flex flex-wrap items-center justify-between gap-[12px]">
-          <span className="text-[13px] text-[#cccccc]">
-            Need instant help or a new Sky Exchange ID?
-          </span>
+          {blogPost ? (
+            <Link
+              href="/blog"
+              className="text-[13px] text-[#ffc107] font-bold hover:underline no-underline"
+            >
+              ← Back to All Blogs
+            </Link>
+          ) : (
+            <span className="text-[13px] text-[#cccccc]">
+              Need instant help or a new Sky Exchange ID?
+            </span>
+          )}
           <button
             type="button"
             onClick={() => openWhatsApp("Hello, I want to get my Skyexch ID.")}
@@ -314,4 +426,3 @@ export default function SubpageContent({ page }: { page: SitePageData }) {
     </div>
   );
 }
-

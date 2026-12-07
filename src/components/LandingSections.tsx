@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { openWhatsApp } from "@/utils/whatsapp";
 
 const BASE = "/images/wp-content/uploads/";
@@ -81,6 +82,7 @@ const FAQS = [
 
 const BLOG_POSTS = [
   {
+    slug: "how-sky-exchange-keeps-its-platform-simple-and-accessible",
     title: "How Sky Exchange Keeps Its Platform Simple and Accessible",
     image: `${BASE}2026/12/492-300x175.webp`,
     date: "December 5, 2026",
@@ -88,6 +90,7 @@ const BLOG_POSTS = [
       "Today’s digital environment is focused on convenience, accessibility, and simple online experiences. People increasingly depend on digital platforms to explore information, access different services, and",
   },
   {
+    slug: "how-sky-exchange-helps-users-get-started-more-easily",
     title: "How Sky Exchange Helps Users Get Started More Easily",
     image: `${BASE}2026/12/493-300x175.webp`,
     date: "December 2, 2026",
@@ -95,6 +98,7 @@ const BLOG_POSTS = [
       "Today’s digital world is all about convenience, accessibility and the delivery of a simple online experience. People are increasingly reliant on the digital world to",
   },
   {
+    slug: "how-sky-exchange-helps-users-find-what-they-need-more-easily",
     title: "How Sky Exchange Helps Users Find What They Need More Easily",
     image: `${BASE}2026/11/491-300x175.webp`,
     date: "November 28, 2026",
@@ -779,13 +783,12 @@ export default function LandingSections() {
                 <p className="text-[13px] text-[#cccccc] flex-1 mb-[12px]">
                   {post.excerpt}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => openWhatsApp(`Hello, I read "${post.title}" and want a Sky Exchange ID.`)}
-                  className="text-[#ffc107] font-bold text-[13px] hover:underline bg-transparent border-0 p-0 text-left cursor-pointer"
+                <Link
+                  href={`/${post.slug}`}
+                  className="text-[#ffc107] font-bold text-[13px] hover:underline no-underline"
                 >
                   Read More »
-                </button>
+                </Link>
               </div>
             </article>
           ))}

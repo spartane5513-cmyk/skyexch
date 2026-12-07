@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_PAGES, getPageBySlug } from "@/data/pagesData";
+import { ALL_BLOG_POSTS, getBlogPostBySlug } from "@/data/blogPostsData";
 import SubpageShell from "@/components/SubpageShell";
 import SubpageContent from "@/components/SubpageContent";
 
 export function generateStaticParams() {
-  return SITE_PAGES.map((p) => ({ slug: p.slug }));
+  const pageSlugs = SITE_PAGES.map((p) => ({ slug: p.slug }));
+  const postSlugs = ALL_BLOG_POSTS.map((p) => ({ slug: p.slug }));
+  return [...pageSlugs, ...postSlugs];
 }
 
 export async function generateMetadata({
@@ -15,20 +18,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const page = getPageBySlug(slug);
-  if (!page) return {};
+  const post = page ? undefined : getBlogPostBySlug(slug);
+  const item = page || post;
+  if (!item) return {};
 
   return {
-    title: page.seoTitle,
-    description: page.seoDescription,
+    title: item.seoTitle,
+    description: item.seoDescription,
     alternates: {
-      canonical: `https://skyexchnew1.com/${page.slug}/`,
+      canonical: `https://skyexchnew1.com/${item.slug}/`,
     },
     openGraph: {
-      title: page.seoTitle,
-      description: page.seoDescription,
-      url: `https://skyexchnew1.com/${page.slug}/`,
+      title: item.seoTitle,
+      description: item.seoDescription,
+      url: `https://skyexchnew1.com/${item.slug}/`,
       siteName: "Sky Exchange",
-      type: "website",
+      type: post ? "article" : "website",
     },
   };
 }
@@ -40,14 +45,15 @@ export default async function DynamicSitePage({
 }) {
   const { slug } = await params;
   const page = getPageBySlug(slug);
-  if (!page) {
+  const post = page ? undefined : getBlogPostBySlug(slug);
+
+  if (!page && !post) {
     notFound();
   }
 
   return (
     <SubpageShell>
-      <SubpageContent page={page} />
+      <SubpageContent page={page} blogPost={post} />
     </SubpageShell>
   );
 }
-
