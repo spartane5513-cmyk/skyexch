@@ -131,8 +131,8 @@ export default function Header({ onNavigate }: HeaderProps) {
           </div>
         </div>
 
-        {/* Login Fields (+ Desktop Login & Sign up buttons) */}
-        <div className="flex flex-wrap items-center gap-[6px] w-full lg:w-auto lg:justify-end">
+        {/* Desktop-only Login Fields (+ Desktop Login & Sign up buttons) */}
+        <div className="hidden lg:flex items-center gap-[6px] w-auto justify-end">
           <span
             className="hidden sm:inline-flex items-center text-[15px] mr-[2px]"
             aria-hidden="true"

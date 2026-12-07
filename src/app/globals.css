@@ -27,8 +27,8 @@ body {
 /* Header & Navbar matching skyexch.ind.in */
 .ind-header {
   background: linear-gradient(rgb(51, 51, 51), rgb(17, 17, 17));
-  min-height: 100px;
-  padding: 10px 16px;
+  min-height: 68px;
+  padding: 8px 14px;
 }
 
 @media (min-width: 1024px) {
