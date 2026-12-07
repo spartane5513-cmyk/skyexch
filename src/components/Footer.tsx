@@ -103,7 +103,7 @@ export default function Footer({ onNavigate }: FooterProps) {
           {/* Bordered Dark Legal / Copyright Box */}
           <div className="w-full border border-[#3a3a3a] rounded-[8px] bg-[#0d0d0d] p-[16px] text-[12px] text-[#cccccc] leading-[1.6] mb-[16px] space-y-[4px]">
             <p className="m-0 font-bold text-white">
-              © 2025 Skyexch.ind.in. All Rights Reserved.
+              © 2025 skyexchnew1.com. All Rights Reserved.
             </p>
             <p className="m-0">Skyexchnage is operated by Sky Exchange.</p>
             <p className="m-0">
