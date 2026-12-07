@@ -8,16 +8,16 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "https://skyexch.ind.in/wp-content/uploads/2025/05/cropped-unnamed-32x32.jpg",
+        url: "/images/wp-content/uploads/2025/05/cropped-unnamed-32x32.jpg",
         sizes: "32x32",
       },
       {
-        url: "https://skyexch.ind.in/wp-content/uploads/2025/05/cropped-unnamed-192x192.jpg",
+        url: "/images/wp-content/uploads/2025/05/cropped-unnamed-192x192.jpg",
         sizes: "192x192",
       },
     ],
     apple:
-      "https://skyexch.ind.in/wp-content/uploads/2025/05/cropped-unnamed-180x180.jpg",
+      "/images/wp-content/uploads/2025/05/cropped-unnamed-180x180.jpg",
   },
 };
 

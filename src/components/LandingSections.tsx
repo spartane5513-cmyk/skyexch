@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { openWhatsApp } from "@/utils/whatsapp";
 
-const BASE = "https://skyexch.ind.in/wp-content/uploads/";
+const BASE = "/images/wp-content/uploads/";
 
 function CtaButton({ centered = false }: { centered?: boolean }) {
   return (
