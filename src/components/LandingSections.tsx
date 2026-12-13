@@ -721,7 +721,7 @@ export default function LandingSections() {
               { icon: `${BASE}2025/05/icons8-whatsapp.gif`, title: "WhatsApp Support", desc: "Get instant help through the official Sky Exchange WhatsApp number. Best for ID creation, payment assistance, and quick resolutions." },
               { icon: `${BASE}2025/05/icons8-chat.gif`, title: "Live Chat", desc: "Connect with a support agent in real time directly on the website or app." },
               { icon: `${BASE}2025/05/icons8-call.gif`, title: "Helpline Number", desc: "For urgent queries, dial the Sky Exchange helpline and speak with a trained support specialist." },
-              { icon: `${BASE}2025/05/icons8-whatsapp.gif`, title: "Instant Desk (+91 7424955761)", desc: "Message our verified WhatsApp desk 24/7 for fast onboarding and deposit/withdrawal help." },
+              { icon: `${BASE}2025/05/icons8-whatsapp.gif`, title: "Instant Desk (https://walink.ai/sky24)", desc: "Message our verified WhatsApp desk 24/7 for fast onboarding and deposit/withdrawal help." },
             ].map((c) => (
               <div key={c.title} className="bg-[#111111] border border-[#262626] rounded-[6px] p-[16px] flex flex-col items-center">
                 <Image src={c.icon} alt="" width={48} height={48} unoptimized className="mb-[8px]" />

@@ -1,10 +1,8 @@
-export const WHATSAPP_NUMBER = "917424955761";
-export const WHATSAPP_DISPLAY = "+91 7424955761";
+export const WHATSAPP_URL = "https://walink.ai/sky24";
+export const WHATSAPP_DISPLAY = "https://walink.ai/sky24";
 
-export function getWhatsAppUrl(message?: string): string {
-  const base = `https://wa.me/${WHATSAPP_NUMBER}`;
-  if (!message) return base;
-  return `${base}?text=${encodeURIComponent(message)}`;
+export function getWhatsAppUrl(_message?: string): string {
+  return WHATSAPP_URL;
 }
 
 export function openWhatsApp(message?: string): void {

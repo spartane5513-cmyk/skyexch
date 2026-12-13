@@ -88,7 +88,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "How can I get a Sky Exchange ID?",
-    a: "Click on 'Sign up' or 'Get Skyexch ID Now' to connect directly with our official WhatsApp support (+91 7424955761) and receive your verified Sky Exchange ID within minutes.",
+    a: "Click on 'Sign up' or 'Get Skyexch ID Now' to connect directly with our official WhatsApp support (https://walink.ai/sky24) and receive your verified Sky Exchange ID within minutes.",
   },
   {
     q: "Is Sky Exchange safe and secure?",
